@@ -1,6 +1,13 @@
 {
+  "schema_version": "1.0.0",
   "model_version": "v0.18",
-  "site_sha256": "1050258cbfe18a736093907c86bb8381fffc41d79c17ca29dab7c0ae43333d7b",
+  "asof": "2026-12-14",
+  "site_sha256": "18fb1abae718b116f980f144fda3373863c210bd782e325a4de442a183c0eb26",
   "workbook_sha256": "2a1a90c4a5ed8ea6adaf9f9a63882304f5fbe4754f189d535dd3deaf609af73c",
-  "deployed_at": "2026-12-18T14:12:35-06:00"
+  "engine_sha256": "f4d8b06b4d793237686d634a02242fe86b24ef8e2d4d59d00ab87734fecc6e77",
+  "forecast_fp": "54705ed1f025e7b4231df4fbe45be9663bb120086d4edac18cd468c8bac8bf6c",
+  "ledger_entry_sha256": null,
+  "git_commit": null,
+  "deployed_at": "2026-12-23T11:48:52-06:00",
+  "next_update": "2027-01-01"
 }

@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>2028 Election Model</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/</link>
+<atom:link href="https://gcswain918-blip.github.io/2028-election-model-site/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Model releases, briefings and site updates from the 2028 Election Model.</description>
+<language>en-us</language>
+<lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item>
+<title>Site 42: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-42</guid>
+<pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+<description>the page data no longer uses the old blend and market-source field names; the Kalshi links now come from a small market-links list. New: a freshness strip under the header, a Site releases section on the Change Log, a site-wide search (Ctrl+K or the Search button), a Why it moved page with every release-to-release split, and an RSS feed and calendar file linked in the footer.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 41: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-41</guid>
+<pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+<description>the hidden Kalshi prices, weights, blended odds and market track record that Site 40 stopped displaying are now removed from the page source too, leaving only the contest names and links to Kalshi; the 2026 Kalshi Senate Brier score and the Called/Missed list stay. The fonts are now served from this site instead of Google Fonts, and a short privacy note is in the footer.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 40: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-40</guid>
+<pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+<description>Display change for the public site (no model number changed): Kalshi prices and the Kalshi-blended forecast are no longer shown. The home page's Blended forecast card is now a Betting markets card with links to Kalshi's presidency, Senate and House markets; the Scoreboard's betting-market column and model-minus-markets gap, and the Watch list's market prices, flags and 2026 closing prices, are replaced by links to Kalshi. Every link opens Kalshi in a new tab.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 39: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-39</guid>
+<pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+<description>Wording fix for the public site (no model number changed): the Pennsylvania state page's Tipping point tile now says the state most often casts the deciding vote in the simulations, matching the home and President pages, instead of 'delivers the 270th electoral vote' (on the average map the 270th electoral vote falls in Georgia); the state pages' 'Chance it decides the election' caption and the Engine section's 'Which state decides it' chart caption now say how often a state casts the deciding vote in the simulations, instead of referring to the 270th electoral vote or 'puts a winner over 270'.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 38: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-38</guid>
+<pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+<description>Display fixes for the public site (no model number changed): the Polls page's Most recent tile now shows the newest poll by date (Emerson College, Dec 7) instead of the first one entered; the home page's Since the last snapshot table and forecast-over-time chart now end on the headline run (the engine's 40,000 simulations, matching the gauges) and say that earlier points are the workbook's 1,000-run snapshots; the tipping point is explained in plain words (the state that holds the 270th electoral vote on the average map versus the state most often decisive across the simulations), and the President page's tile is renamed 270th electoral vote. The Make a map share link points to the public site.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 37: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-37</guid>
+<pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+<description>Presentation polish (Garrett): headline numbers shrink to fit their tiles instead of spilling or breaking mid-value, dates and margins in tables stay on one line, wide tables scroll inside their card with a fade at the edge, phone gauges, charts and race headers resized so nothing is cut off, poll-chart dates readable, and the Ask the model box (it only worked inside Claude) removed. No model numbers changed.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 36: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-36</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.18 (weekly news check): Emerson College's Dec 6-7 national poll added (eight matchups without Ocasio-Cortez, D+9.1 after the field adjustment).</description>
+<category>site</category>
+</item>
+<item>
+<title>Model v0.18 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.18</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.18 (2028_Election_Model_v0.18.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Site 35: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-35</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+<description>Election Night on phones (Garrett): the scenario controls fold into one line when the night plays or the count finishes; the President/Senate/House switch sits with the map's other switches; on phones a Play/Pause button and clock sit by the map and the night picker is one swipeable row; profile cards keep the why and sources behind a tap; shorter notes throughout.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 34: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-34</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+<description>Election Night: tonight's surprise in words (Garrett). The engine now exports the parts of each simulated election it already draws (the national miss, six regional misses, the white non-college and Hispanic swings; odds unchanged), so every simulated night gets a headline naming what moved it, a short list of the biggest parts and each state that goes the other way from the forecast, behind a spoiler button until the night ends, and as the last event in the feed; replays compare the real result with the forecast. Candidate profiles for Your scenario nights (m28/profiles.json; off by default): home-state edge, a smaller home-region edge (Vance: the Rust Belt, per Garrett), named counties (El-Sayed), group pull and group turnout, re-centred so the nation nets to zero, with their own surprise draw on top of the engine's when Add a surprise is on, and a card per nominee with the evidence. Nothing here touches the headline odds.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 33: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-33</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.17.1: Beshear, Shapiro, Pritzker, Moore, Warnock and Emanuel (D) and Rand Paul and Chris Christie (R) join the primaries pages, contender pages and every nominee picker (Election Night included). Pickers now list every candidate (Youngkin had been cut off), and the Matchups source line shows the real data date.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 32: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-32</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+<description>Rebuilt for v0.17: PollCheck's Dec 13 primary and head-to-head averages, and Khanna's share from the NBC News/SurveyMonkey poll. Headline odds unchanged; the primaries pages, nominee picker and Matchups figures move.</description>
+<category>site</category>
+</item>
+<item>
+<title>Model v0.17 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.17</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.17 (2028_Election_Model_v0.17.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Model v0.17.1 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.17.1</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.17.1 (2028_Election_Model_v0.17.1.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Site 31: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-31</guid>
+<pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+<description>Election Night House seat map (Garrett): the House map gets a States/Seats switch. Seats shows all 435 districts on one national map, coloured by who wins each (solid once called, shaded by the projected margin until then), with a hover card for each seat and a count of called seats. No flip outlines there; the States view keeps its hover zoom with flips outlined. Site only: no model change.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 30: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-30</guid>
+<pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+<description>Election Night shift maps (Garrett's idea, after the NYT): a Margins/Shift switch on the map. Shift draws an arrow at every state (or county, with Counties on) for the presidency against the previous presidential election, at every Senate race against the last race for that seat (new file m28/senate_last.json, with sources), and at every House seat on a nationwide district map against its 2026 result. Arrows tilt left toward Democrats and right toward Republicans, longer for bigger moves; faint while early, solid once called or nearly counted; a running tally of how many places moved each way. Arrow anchors for counties and districts come from site/shift_points.py. Also fixes an Election Night bug the House shift map exposed: each House seat's night-time error was read from its lean instead of the workbook's seat error (sqrt of House race error squared plus national error squared), so safe seats swung by 30 to 60 points at random; House nights now match the House tab's uncertainty. And the row of night choices on Election Night now wraps on a phone instead of pushing the page sideways. Site only: no model change.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 29: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-29</guid>
+<pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.16: Abdul El-Sayed and Ro Khanna join the Democratic field (primaries, contender pages, the matchup picker and the nominee table where their odds reach 1%); primary averages refreshed to PollCheck's Dec 9 update.</description>
+<category>site</category>
+</item>
+<item>
+<title>Model v0.16 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.16</guid>
+<pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.16 (2028_Election_Model_v0.16.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Site 28: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-28</guid>
+<pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.15.1: the Manhattan Institute's post-midterm survey is in the poll average (and its four matchups without Ocasio-Cortez in the poll list); the presidency moves to 61% Democratic.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 27: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-27</guid>
+<pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.15: Schumer is retiring and Alexandria Ocasio-Cortez is running for his Senate seat, so she is off the presidential board (primaries, matchup picker and the nominee table) and the New York Senate race page shows the open seat.</description>
+<category>site</category>
+</item>
+<item>
+<title>Model v0.15 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.15</guid>
+<pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.15 (2028_Election_Model_v0.15.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Model v0.15.1 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.15.1</guid>
+<pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.15.1 (2028_Election_Model_v0.15.1.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Site 26: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-26</guid>
+<pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+<description>Map fixes from Garrett. Idaho, West Virginia, Kentucky and North Carolina labels move to the widest part of each state. House maps (House page and Election Night) now show the state's seats on hover: each district shaded by its projected or called winner, with a strip of every seat and gold outlines on seats changing party (dashed while projected); every state, at-large states included, uses the 2026 district lines (Census TIGER/Line 2026, 120th Congress). Election Night: Minnesota's Senate special is held in November 2027, so a 2028 night no longer draws and calls it from that night's count; it stays at the model's forecast until the real result is entered.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 25: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-25</guid>
+<pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.14.1, Garrett's Dec 3 list. Home: a "why did it move?" waterfall between builds, and a blended forecast (engine, engine on the Bayesian poll environment, markets) beside the headline. President: pick two nominees and the odds come from a full engine run for that pair, plus a table of every plausible pairing. Behind the Model: a coalition builder (turnout and splits for six groups, recounted through the engine's simulated elections), the 2027 scorecard of fingerprinted calls, and the seven-election backtest and midterm-weight test. Polls: the automatic intake log with its flags.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 24: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-24</guid>
+<pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.14: the Hispanic factor. The Math tab's uncertainty bars show its share, the sensitivity table can switch it off, and the model-depth section explains the test behind it.</description>
+<category>site</category>
+</item>
+<item>
+<title>Model v0.14 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.14</guid>
+<pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.14 (2028_Election_Model_v0.14.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Model v0.14.1 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.14.1</guid>
+<pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.14.1 (2028_Election_Model_v0.14.1.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Site 23: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-23</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Flips: on Election Night and Make a Map, a gold outline marks any state that goes the other way from last time (solid once called or picked, dashed while projected), with a list underneath. On Election Night the Senate map outlines seats changing party, and the House view counts seats changing hands (called and projected, and the net), with each state's in its tooltip.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 22: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-22</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Every House seat page now shows who lives in the district (education, race and ethnicity, age) against the nation, from the Census Bureau's 2024 American Community Survey on the current (119th Congress) lines; seats in states that drew new maps for 2026 are marked. The Math tab adds what district demographics say about how seats moved in 2026.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 21: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-21</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.13.5: the headline odds (the needles, the home cards, the race-control pages, the Scoreboard and the electoral-vote range) now come from the engine's 40,000 simulations, which hold steady between rebuilds; small Spreadsheet tags show the workbook's own 1,000-run numbers beside them. Race margins and race odds are unchanged.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 20: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-20</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.13.4. County maps: every county in the country on the President page, every state's counties on its page, and a county view on Election Night that fills in as the count comes in (2024 result, 2020-to-2024 swing, or the 2028 model). State pages go deeper: where the votes are, the biggest swings, who votes there, what the state means for the whole map, registration and polls. New forecast archive (from the Change Log): every frozen forecast with a SHA-256 fingerprint your browser checks, a diff of any two, and a log of published builds. The Math tab adds the refit fundamentals, the model's state correlations against 1976-2024, and a Bayesian poll model. House seat pages show 2024 ticket-splitting. Accessibility: no WCAG A/AA problems found by an automated audit of 13 pages in light and dark mode, a skip link, clearer focus rings, reduced motion. The site code now has one copy, and automated tests check it on every build.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 19: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-19</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>New The Math tab (Behind the Model): simulation precision, where the uncertainty comes from, what moves the odds, the chance one vote decides the election in each state, a Kalman-filtered poll average, a Bayesian “what would a poll do” calculator, and forecast grading with a reliability diagram and the Brier decomposition.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 18: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-18</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Menu and page titles: Make a Map, Behind the Model, Change Log.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 17: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-17</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>New Primaries war room (both parties: the delegate race, every contest, contender cards) and a page for every contender. New Polls page: every 2028 poll adjusted for house effects, a trend chart, a herding check, pollster ratings and the party registration tracker. The Scoreboard adds a pundit scoreboard: 30 voices from the left, the right and the data world, graded on their 2026 calls. The President page adds Paths to 270 and what happens in a 269-269 tie. Maps from Make a map get a share link. The home page adds Ask the model, where Claude answers questions from the model’s own numbers.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 16: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-16</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Rebuilt from model v0.13.1: Senate race pages show each incumbent’s track record, which now counts in the official margins, and the governor pages use the 2024 results. New Scoreboard tab (Behind the model): the model beside the engine, the betting markets and, once they publish, the professional raters, plus the 2027 races on the record. The home page shows the odds if the election were held today beside the official ones, and Election Night adds a November 2027 preview (Kentucky and Mississippi governors, Minnesota Senate).</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 15: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-15</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Election Night now follows the Senate and the House as well as the presidency (on simulated 2028 nights and your scenario), and “Shift the vote” adds regional, education, race and ethnicity, age and urban/suburban/rural sliders that land county by county. New Make a map page: pick winners and watch the rest of the map respond, from 4,000 of the engine’s simulated elections. New county benchmarks on the President page (the tie mark every county needs), checked live in Election Night’s battleground table.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 14: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-14</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>New look: a campaign-night scoreboard. Poster-style headlines (Big Shoulders Display) with Public Sans for reading, a starred night-navy masthead with a countdown to Election Day, needles that sweep in on load, and a new Road to 270 ribbon on the home page showing every state and district sized by electoral votes with the tipping point outlined. Race cards carry a probability bar, the Election Night link is a banner, labels are in sentence case, and the briefing opens with a drop cap. No numbers changed.</description>
+<category>site</category>
+</item>
+<item>
+<title>Site 13: site update</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#changelog</link>
+<guid isPermaLink="false">site-site-13</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Reorganised into pages: Home (race cards, latest briefing, forecast over time), President (with the primaries), new Senate, House and Governors pages with a page for every race and House seat, Election Night, Briefing, Behind the model (How it works, Evidence, Engine, Turnout, Watch list, What’s next as tabs) and Changelog. Shorter menu, a search box for any state, race or seat, a compact header on phones, engine second opinions shown beside the official odds, and long notes folded behind a toggle.</description>
+<category>site</category>
+</item>
+<item>
+<title>Model v0.13.3 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.13.3</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.13.3 (2028_Election_Model_v0.13.3.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+<item>
+<title>Model v0.13.4 published</title>
+<link>https://gcswain918-blip.github.io/2028-election-model-site/#archive</link>
+<guid isPermaLink="false">model-v0.13.4</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Model v0.13.4 (2028_Election_Model_v0.13.4.xlsx) is on record in the forecast archive.</description>
+<category>model</category>
+</item>
+</channel>
+</rss>
