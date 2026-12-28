@@ -50,6 +50,7 @@ RACES = rows('races.json'); CANDS = rows('candidates.json'); HIST = rows('histor
 DIST = {r['office']: r for r in rows('distributions.json')}
 CHANGES = rows('changelog.json'); ATTR = J('attribution.json'); REC = J('receipts.json')
 MKT = J('market_links.json') if os.path.exists(os.path.join(R, 'market_links.json')) else {}
+MSC = J('market_scorecard.json') if os.path.exists(os.path.join(R, 'market_scorecard.json')) else {}
 POLLS = list(csv.DictReader(open(os.path.join(R, 'polls.csv'))))
 GEO = J('geo_states.json'); GEOD = J('geo_districts.json')
 NAMES = {s['code']: s['name'] for s in STATES if len(s['code']) == 2}
@@ -125,7 +126,7 @@ stage = dict(version=VERSION, asof=ASOF, topline=T, codes=[s['code'] for s in ST
              states=[{k: s[k] for k in ('code', 'name', 'ev', 'region', 'margin', 'sd', 'p_rep', 'rating', 'margin_2024', 'tip_share')} for s in STATES],
              races=dict(senate=senate, governor=gov, house=house),
              history=[{k: h[k] for k in ('date', 'label', 'p_rep_pres', 'med_ev_rep', 'p_dem_senate', 'p_rep_house', 'states')} for h in HIST],
-             dist=dist, markets=[r for r in (MKT.get('rows', []) if isinstance(MKT, dict) else []) if r.get('url', '').startswith('https://')])
+             dist=dist, market_grade=(MSC.get('summary') or None), markets=[r for r in (MKT.get('rows', []) if isinstance(MKT, dict) else []) if r.get('url', '').startswith('https://')])
 dj('stage.json', stage)
 search = [dict(t=s['name'] + (' (president)' if len(s['code']) == 2 else ''), u=f"state/{s['code']}/", k=f"{s['code']} {s['name']} president") for s in STATES]
 search += [dict(t=f"{NAMES[st]} Senate{' (Nov 2027)' if r['year'] == 2027 else ''}", u=f'senate/{st}/', k=f'{st} {NAMES[st]} senate') for st, r in senate.items()]
@@ -431,6 +432,14 @@ wr('notes/index.html', page('notes/index.html', 'Release notes | 2028 Election M
 # ---------------------------------------------------------------- methodology
 srcs = J('sources.json'); srcrows = srcs.get('rows', srcs.get('sources', [])) if isinstance(srcs, dict) else srcs
 srclist = ''.join(f'<tr><td>{E(str(s.get("name") or s.get("id")))}</td><td>{E(str(s.get("license") or ""))}</td><td>{"Yes" if s.get("public_ok") else "No"}</td></tr>' for s in srcrows if isinstance(s, dict))
+msc_html = ''
+if MSC.get('summary'):
+    _rows = ''.join(f'<tr><td>{E(r["race"])}</td><td>{E(r["winner"])}</td><td>{"Called it" if r["called"] else "<b style=\"color:var(--r-ink)\">Missed</b>"}</td></tr>' for r in MSC['rows'])
+    _sum = MSC['summary']; _nc = sum(r['called'] for r in MSC['rows'] if r['kind'] == 'senate'); _ns = sum(1 for r in MSC['rows'] if r['kind'] == 'senate')
+    msc_html = f'''<section class="card span-8"><h2>How the markets did in 2026</h2>
+<p>We graded Kalshi's closing favourites against the 2026 results. On {_ns} Senate races its closing prices scored a Brier of <b>{_sum["brier"]:.3f}</b>
+(0 is perfect, 0.25 is a coin flip), calling {_nc} of {_ns}. Markets got the direction of the wave right but not its size, no better than the polls. This is our grade;
+the prices themselves are not shown on this site.</p><div class="tbl-wrap"><table><thead><tr><th>Race</th><th>Winner</th><th>Closing favourite</th></tr></thead><tbody>{_rows}</tbody></table></div></section>'''
 method = f'''<h1>How the forecast works</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">A plain-English guide to the model behind every number on this site.</p>
 <div class="grid"><article class="card span-8 prose">
 <h2>40,000 simulated elections</h2><p>The model starts from each state's lean relative to the country and a national environment built from polls and, this far out, a fundamentals prior (the president's net approval and economic growth). It then simulates the 2028 elections 40,000 times. In each one, the national result can miss, regions can miss together, states that resemble each other (by education, region and the Hispanic vote) miss together, and each state and race has its own surprise. Since December 2026 those state surprises have fatter tails than a bell curve, because real poll misses do: a 2016-style miss in one state is inside the range rather than outside it.</p>
@@ -441,7 +450,7 @@ method = f'''<h1>How the forecast works</h1><p class="lede" style="margin-block:
 <h2>What changes and when</h2><p>Model changes arrive only as new versions, each tested against past elections (2026, presidential cycles 2000-2024, Senate 2016-2022) before it goes in; data updates never change the settings. The method freezes on June 30, 2028. Every release is on <a href="../notes/">Release notes</a> and every forecast on <a href="../receipts/">the Receipts</a>.</p>
 <h2>Privacy</h2><p>No trackers, no cookies, self-hosted fonts. Your light/dark choice stays in your browser. Embedded Substack posts load only when you choose to open one.</p>
 </article>
-<aside class="card span-4"><h2>Sources and licences</h2><p class="small">Every public number passes a licence check before release. Prediction markets appear only as outbound links; this site never shows their prices.</p>
+{msc_html}<aside class="card span-4"><h2>Sources and licences</h2><p class="small">Every public number passes a licence check before release. Prediction markets appear only as outbound links; this site never shows their prices.</p>
 <div class="tbl-wrap"><table><thead><tr><th>Source</th><th>Licence</th><th>Public</th></tr></thead><tbody>{srclist}</tbody></table></div></aside></div>'''
 wr('methodology/index.html', page('methodology/index.html', 'How the forecast works | 2028 Election Model', 'How the 2028 Election Model works: simulations, polls, House maps, Election Night and sources.', method, current='Methodology'))
 
