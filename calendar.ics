@@ -5,63 +5,48 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:2028 Election Model: election dates
 BEGIN:VEVENT
-UID:election-day-2028@2028-election-model-site
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20281107
-DTEND;VALUE=DATE:20281108
-SUMMARY:Election Day 2028: president\, Senate\, House and governors
+UID:ky-gov-2027@2028-election-model-site
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:Kentucky and Mississippi governors; Minnesota Senate special
 URL:https://gcswain918-blip.github.io/2028-election-model-site/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ky-gov-2027@2028-election-model-site
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20271102
-DTEND;VALUE=DATE:20271103
-SUMMARY:Kentucky governor
-URL:https://gcswain918-blip.github.io/2028-election-model-site/#gov-kentuck
- y
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ms-gov-2027@2028-election-model-site
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20271102
-DTEND;VALUE=DATE:20271103
-SUMMARY:Mississippi governor
-URL:https://gcswain918-blip.github.io/2028-election-model-site/#gov-mississ
- ippi
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:la-gov-2027-primary@2028-election-model-site
-DTSTAMP:20261214T000000Z
+UID:la-gov-primary-2027@2028-election-model-site
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
-SUMMARY:Louisiana governor: primary
-URL:https://gcswain918-blip.github.io/2028-election-model-site/#gov-louisia
- na
+SUMMARY:Louisiana governor primary
+URL:https://gcswain918-blip.github.io/2028-election-model-site/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:la-gov-2027-general@2028-election-model-site
-DTSTAMP:20261214T000000Z
+UID:la-gov-runoff-2027@2028-election-model-site
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
-SUMMARY:Louisiana governor: general election (if no majority in the primary
- )
-URL:https://gcswain918-blip.github.io/2028-election-model-site/#gov-louisia
- na
+SUMMARY:Louisiana governor runoff
+URL:https://gcswain918-blip.github.io/2028-election-model-site/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mn-sen-2027@2028-election-model-site
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20271102
-DTEND;VALUE=DATE:20271103
-SUMMARY:Minnesota Senate special (Klobuchar seat)
-URL:https://gcswain918-blip.github.io/2028-election-model-site/#senate-minn
- esota
+UID:freeze-2028@2028-election-model-site
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:Model methodology freeze
+URL:https://gcswain918-blip.github.io/2028-election-model-site/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:election-day-2028@2028-election-model-site
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281107
+DTEND;VALUE=DATE:20281108
+SUMMARY:Election Day 2028: president\, Senate\, House and governors
+URL:https://gcswain918-blip.github.io/2028-election-model-site/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

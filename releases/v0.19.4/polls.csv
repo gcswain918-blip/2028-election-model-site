@@ -1,0 +1,10 @@
+poll_id,race_id,end,pollster,pollster_canon,population,sponsor,n,dem,rep,url,source_id
+f4475144c37f,2028-PRES-US,2026-12-07,Emerson College,Emerson College,V,,1000,48.7,39.6,https://emersoncollegepolling.com/december-2026-national-poll/,poll-release
+2af97b03ba1c,2028-PRES-US,2026-11-23,Manhattan Institute,Manhattan Institute,RV,,1518,47.3,42.4,https://manhattan.institute/article/the-wide-open-middle-survey-analysis-of-american-voters-following-the-2026-midterms,poll-release
+3016db9fbccb,2028-PRES-US,2026-11-16,On Point Polling,On Point Polling,V,,,48.3,40.4,,poll-log-unlinked
+9a14b983ab1f,2028-PRES-US,2026-11-05,McLaughlin & Associates,McLaughlin & Associates,LV,,1000,41.5,45.5,,poll-log-unlinked
+f80c65d094f2,2028-PRES-US,2026-10-14,YouGov (The Bulwark),YouGov,A,,1417,39.6,36.8,,poll-log-unlinked
+2b5b913eb7ae,2028-PRES-US,2026-10-04,UMass Lowell/YouGov,University of Massachusetts Department of Political Science/YouGov,LV,,1000,45.6,41.1,https://www.uml.edu/docs/2026-October-National-Topline_tcm18-423714.pdf,poll-release
+4557a74fb102,2028-PRES-US,2026-08-28,Quantus Insights,Quantus Insights,LV,,1200,44.6,42.4,,poll-log-unlinked
+f17bc882fd4a,2028-PRES-US,2026-08-17,Emerson College,Emerson College,LV,,1000,46.2,46.0,https://emersoncollegepolling.com/august-2026-national-poll/,poll-release
+af3f9e184d46,2028-PRES-US,2026-07-04,Zogby Analytics,Zogby Analytics,LV,,1003,41.1,41.7,https://www.newsweek.com/jd-vance-aoc-gavin-newsom-2028-poll-12194158,poll-release
