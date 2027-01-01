@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PUB = ROOT / "publishing"
 sys.path.insert(0, str(PUB))
 
+import compile_desk  # noqa: E402
 from bundle import find_previous, load  # noqa: E402
 from changelog_diff import diff  # noqa: E402
 from gates import run_gates  # noqa: E402
@@ -59,6 +61,15 @@ class BundleAdapter(unittest.TestCase):
         self.assertNotIn("REDISTRICTING", reader)
         self.assertNotIn("…", reader)
         self.assertNotIn("...", reader)
+
+    def test_unlisted_single_html_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rel = Path(tmp) / "rel"
+            shutil.copytree(RELEASE, rel)
+            (rel / "single.html").write_text("<html>unlisted</html>", encoding="utf-8")
+            with self.assertRaises(SystemExit) as caught:
+                compile_desk.verify_bundle(rel)
+            self.assertIn("unlisted single.html", str(caught.exception))
 
 
 class BannedRowsStayOut(unittest.TestCase):

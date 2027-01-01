@@ -31,6 +31,7 @@ JSON files use `{ "rows": [ ... ] }` unless noted.
 | `draws_pres.bin` + `draws_pres.json` | 4,000 Novembers |
 | `night.json`, `geo_*.json` | Election Night and maps |
 | `distributions.json` | Seat and electoral-vote histograms |
+| `single.html` | **Planned, not in v0.19.4.** The carried-over Election Night / single-file site. When Charlie adds it, list it in `manifest.json` with `bytes` and `sha256`. Until then the file must not sit unlisted in the release folder: the build rejects unlisted files and reports `single.html` by name. Staging builds fall back to the public root `single.html` so Election Night is not dropped. |
 
 Margins are Republican-positive. Chances are 0–1.
 
@@ -38,6 +39,8 @@ Margins are Republican-positive. Chances are 0–1.
 
 - Unknown schema major
 - Missing files or hash / byte-count drift
+- Any file in the folder that `manifest.json` does not list, including an
+  unlisted `single.html`
 - Market prices, blends, or per-race market numbers (those keys are dropped
   even if a future bundle accidentally includes them)
 
