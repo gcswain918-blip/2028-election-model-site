@@ -80,6 +80,18 @@
    "p_rep_house": 0.0
   }
  ],
- "note": "M17, redistricting in the engine. The House totals and House control now include maps that may change before 2028: in each simulated election, every state on the Redistricting tab with a reported seat count gets its new map with the tab's odds (Likely 70%, Possible 35%, Unlikely 10%), moving those seats to the party it favours (engine/settings.py REDISTRICTING = True; its own random stream, so nothing else moves). Seat-by-seat maps and Election Night stay on today's lines. Data: Wisconsin moves from Possible to Likely (Democrats hold the governorship and both chambers from January 2027; the governor-elect says he would sign a new map), Indiana gets its 2 seats at stake (the 2025 map targeted IN-1 and IN-7), and the Mississippi note now says the December special session covered legislative maps only. Also recorded, no setting changed: fundamentals 2.0 and the poll time decay (analysis/fund2.py) found nothing that beats the current recipe out of sample.",
- "source": "Computed from the published release bundles only."
+ "source": "Computed from the published release bundles only.",
+ "reader": {
+  "lead": "From v0.19.3 to v0.19.4, here is what the published numbers show.",
+  "sentences": [
+   "The Democratic chance of winning the presidency is unchanged at 65.8%.",
+   "The Democratic chance of winning the Senate is unchanged at 93.2%.",
+   "The Republican chance of winning the House moved from 40.5% to 39.1% (down 1.3 points).",
+   "Expected Republican House seats moved from 208.8 to 208.0.",
+   "The tipping-point state is still PA.",
+   "No state margin moved by 0.05 points or more.",
+   "In the published step-by-step breakdown, model settings moved the Republican House chance by +0.1 points; the national environment did not change the House chance; race-by-race updates did not change the House chance."
+  ],
+  "text": "From v0.19.3 to v0.19.4, here is what the published numbers show. The Democratic chance of winning the presidency is unchanged at 65.8%. The Democratic chance of winning the Senate is unchanged at 93.2%. The Republican chance of winning the House moved from 40.5% to 39.1% (down 1.3 points). Expected Republican House seats moved from 208.8 to 208.0. The tipping-point state is still PA. No state margin moved by 0.05 points or more. In the published step-by-step breakdown, model settings moved the Republican House chance by +0.1 points; the national environment did not change the House chance; race-by-race updates did not change the House chance."
+ }
 }
