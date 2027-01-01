@@ -160,6 +160,9 @@ def build_site(
             single = release / "single.html"
             if not single.is_file():
                 single = ROOT / "site" / "index.html"
+            if not single.is_file():
+                # Public site repo: keep Election Night from the live root file.
+                single = ROOT / "single.html"
             if single.is_file():
                 cmd.extend(["--single-file", str(single)])
         proc = subprocess.run(cmd, capture_output=True, text=True)

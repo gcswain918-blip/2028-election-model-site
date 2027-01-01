@@ -98,6 +98,13 @@ def verify_bundle(release: Path) -> dict:
         if p.is_file() and p.name != "manifest.json" and p.name not in listed
     )
     if extra:
+        if extra == ["single.html"]:
+            raise SystemExit(
+                "release folder has unlisted single.html. "
+                "Remove it, or add single.html to manifest.json with its sha256 and bytes. "
+                "Until the bundle publishes that file, Election Night uses the public "
+                "root single.html as a runner-only fallback."
+            )
         raise SystemExit(f"release folder has files not in manifest: {extra}")
     score = bundle.market_scorecard().get("summary") or {}
     if score.get("brier") is not None:
