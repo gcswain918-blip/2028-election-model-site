@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://gcswain918-blip.github.io/2028-election-model-site/staging/sitemap.xml

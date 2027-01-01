@@ -1,0 +1,85 @@
+{
+ "version": "v0.19.4",
+ "asof": "2026-12-23",
+ "prev_version": "v0.19.3",
+ "headlines": [
+  {
+   "metric": "p_dem_pres",
+   "label": "Democratic chance of the presidency",
+   "now": 0.6583,
+   "was": 0.6583,
+   "delta": 0.0
+  },
+  {
+   "metric": "p_rep_pres",
+   "label": "Republican chance of the presidency",
+   "now": 0.3391,
+   "was": 0.3391,
+   "delta": 0.0
+  },
+  {
+   "metric": "p_dem_senate",
+   "label": "Democratic chance of the Senate",
+   "now": 0.9323,
+   "was": 0.9323,
+   "delta": 0.0
+  },
+  {
+   "metric": "p_rep_house",
+   "label": "Republican chance of the House",
+   "now": 0.3913,
+   "was": 0.4046,
+   "delta": -0.013300000000000034
+  },
+  {
+   "metric": "exp_dem_senate",
+   "label": "Expected Democratic Senate seats",
+   "now": 55.5336,
+   "was": 55.5336,
+   "delta": 0.0
+  },
+  {
+   "metric": "exp_rep_house",
+   "label": "Expected Republican House seats",
+   "now": 207.9636,
+   "was": 208.818,
+   "delta": -0.8543999999999983
+  },
+  {
+   "metric": "med_ev_rep",
+   "label": "Median Republican electoral votes",
+   "now": 236.0,
+   "was": 236.0,
+   "delta": 0.0
+  },
+  {
+   "metric": "tipping_state",
+   "label": "Tipping-point state",
+   "now": "PA",
+   "was": "PA"
+  }
+ ],
+ "movers": [],
+ "steps": [
+  {
+   "step": "Settings and model changes",
+   "p_dem_pres": 0.0,
+   "p_dem_senate": 0.0,
+   "p_rep_house": 0.0005
+  },
+  {
+   "step": "National environment",
+   "p_dem_pres": 0.0,
+   "p_dem_senate": 0.0,
+   "p_rep_house": 0.0
+  },
+  {
+   "step": "Race-by-race changes",
+   "p_dem_pres": 0.0,
+   "p_dem_senate": 0.0,
+   "p_rep_house": 0.0
+  }
+ ],
+ "note": "M17, redistricting in the engine. The House totals and House control now include maps that may change before 2028: in each simulated election, every state on the Redistricting tab with a reported seat count gets its new map with the tab's odds (Likely 70%, Possible 35%, Unlikely 10%), moving those seats to the party it favours (engine/settings.py REDISTRICTING = True; its own random stream, so nothing else moves). Seat-by-seat maps and Election Night stay on today's lines. Data: Wisconsin moves from Possible to Likely (Democrats hold the governorship and both chambers from January 2027; the governor-elect says he would sign a new map), Indiana gets its 2 seats at stake (the 2025 map targeted IN-1 and IN-7), and the Mississippi note now says the December special session covered legislative maps only. Also recorded, no setting changed: fundamentals 2.0 and the poll time decay (analysis/fund2.py) found nothing that beats the current recipe out of sample.",
+ "source": "Computed from the published release bundles only."
+}
