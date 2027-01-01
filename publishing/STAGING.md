@@ -73,9 +73,10 @@ code.
    - releases/<version>/ (the bundle)
    - releases/latest.json, preferably with path set to releases/<version>/
    - updated newsite/ and publishing/ if the site code changed
-   Keep an existing public releases/<version>/single.html when updating a
-   bundle. If a release has no single.html, the workflow uses the public root
-   single.html only on the runner to preserve Election Night.
+   Copy only the files in the model repo's release bundle. Do not include a
+   single.html that is not listed in the bundle manifest; the build rejects
+   unlisted files. If a release has no single.html, the workflow uses the public
+   root single.html only on the runner to preserve Election Night.
 5. Push incoming. The workflow builds, gates, and commits only staging/
    on main.
 6. Or run the workflow by hand: Actions > site-staging > Run workflow.
