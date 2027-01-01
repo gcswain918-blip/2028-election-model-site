@@ -1,0 +1,132 @@
+# Copy this file to the PUBLIC site repo:
+#   gcswain918-blip/2028-election-model-site:.github/workflows/site-staging.yml
+#
+# Least-privilege path: the workflow runs IN the public site repo and uses
+# that repo's GITHUB_TOKEN. It never needs a token from Election-Model, and
+# cursor[bot] does not push to the site repo.
+#
+# Trigger:
+#   - push to branch `incoming` that updates releases/, newsite/, or publishing/
+#   - workflow_dispatch
+#
+# The job builds from public releases/<version>/ plus public-safe newsite/
+# and publishing/, then replaces only staging/ on main. Live root files stay
+# untouched. Gates must pass or staging is not updated.
+
+name: site-staging
+
+on:
+  push:
+    branches: [incoming]
+    paths:
+      - "releases/**"
+      - "newsite/**"
+      - "publishing/**"
+      - ".github/workflows/site-staging.yml"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release folder under releases/, or empty to use releases/latest.json"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-staging
+  cancel-in-progress: false
+
+jobs:
+  staging:
+    if: github.repository == 'gcswain918-blip/2028-election-model-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the public site repo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'incoming' || github.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install publishing dependencies
+        run: python3 -m pip install -r publishing/requirements.txt
+
+      - name: Resolve current and previous release folders
+        id: rel
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          wanted = os.environ.get("INPUT_RELEASE", "").strip()
+          if wanted:
+              path = wanted.rstrip("/")
+          else:
+              latest = json.loads(pathlib.Path("releases/latest.json").read_text())
+              path = latest["path"].rstrip("/")
+          if path.startswith("release/"):
+              path = "releases/" + path[len("release/"):]
+          version = pathlib.Path(path).name
+          prev = ""
+          attr = pathlib.Path(path) / "attribution.json"
+          if attr.is_file():
+              prev_version = json.loads(attr.read_text()).get("prev_version") or ""
+              cand = pathlib.Path("releases") / prev_version
+              if prev_version and cand.is_dir():
+                  prev = str(cand)
+          print(f"path={path}")
+          print(f"prev={prev}")
+          # Preserve Election Night when a release has no single-file site.
+          # This runner-only fallback is never committed.
+          if not (pathlib.Path(path) / "single.html").is_file():
+              fallback = pathlib.Path("site/index.html")
+              if not fallback.is_file() and pathlib.Path("single.html").is_file():
+                  fallback.parent.mkdir(parents=True, exist_ok=True)
+                  fallback.write_bytes(pathlib.Path("single.html").read_bytes())
+          pathlib.Path("release_path.txt").write_text(path)
+          pathlib.Path("prev_path.txt").write_text(prev)
+          PY
+          echo "path=$(cat release_path.txt)" >> "$GITHUB_OUTPUT"
+          echo "prev=$(cat prev_path.txt)" >> "$GITHUB_OUTPUT"
+        env:
+          INPUT_RELEASE: ${{ github.event.inputs.release }}
+
+      - name: Build and gate the staging site
+        run: |
+          PREV_FLAG=""
+          if [ -n "${{ steps.rel.outputs.prev }}" ]; then
+            PREV_FLAG="--previous-release ${{ steps.rel.outputs.prev }}"
+          fi
+          python3 publishing/build.py \
+            --release "${{ steps.rel.outputs.path }}" \
+            $PREV_FLAG \
+            --out /tmp/site-staging \
+            --work /tmp/site-staging-work \
+            --staging \
+            --base-path /2028-election-model-site/staging \
+            --base-url https://gcswain918-blip.github.io/2028-election-model-site/staging \
+            --site-release "Site 45 staging"
+          python3 publishing/gates/run_gates.py --site-dir /tmp/site-staging --release "${{ steps.rel.outputs.path }}" --db /tmp/site-staging-work/desk/desk.db
+
+      - name: Replace only staging/ on main
+        run: |
+          cp publishing/deploy_staging.py /tmp/deploy_staging.py
+          git fetch origin main
+          git checkout -B main origin/main
+          python3 /tmp/deploy_staging.py --site-repo . --built /tmp/site-staging
+          git add -- staging
+          other=$(git diff --cached --no-renames --name-only | grep -v '^staging/' || true)
+          if [ -n "$other" ]; then
+            echo "refusing to commit changes outside staging/: $other" >&2
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "staging/ already matches this release"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update staging preview from ${{ steps.rel.outputs.path }}"
+          git push origin main

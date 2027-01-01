@@ -1,0 +1,113 @@
+# Copy this file to the PUBLIC site repo at cutover:
+#   gcswain918-blip/2028-election-model-site:.github/workflows/site-pages.yml
+# Do not copy it before Jan 15, 2027. Live Site 42 must stay up until then.
+#
+# Artifact-based deployment (actions/deploy-pages) avoids the legacy
+# 10-builds-per-hour branch limit.
+#
+# One-time settings at cutover (documented in publishing/CUTOVER.md):
+#   Settings → Pages → Source: GitHub Actions
+#   Create repository variable SITE43_CUTOVER=1
+#   Keep the site public and free on github.io. No custom domain.
+
+name: site-pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "releases/**"
+      - "newsite/**"
+      - "publishing/**"
+      - ".github/workflows/site-pages.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "build from releases/latest.json, or prebuilt rollback folder"
+        type: choice
+        options: [build, prebuilt]
+        default: build
+      prebuilt_dir:
+        description: "Folder of a previously gated site, for rollback"
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install publishing dependencies
+        run: |
+          python3 -m pip install -r publishing/requirements.txt
+          python3 -m playwright install --with-deps chromium
+
+      - name: Resolve the published release folder
+        id: rel
+        if: ${{ github.event.inputs.mode != 'prebuilt' }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          latest = json.loads(pathlib.Path("releases/latest.json").read_text())
+          path = latest["path"].rstrip("/")
+          print(f"path={path}")
+          pathlib.Path("release_path.txt").write_text(path)
+          PY
+          echo "path=$(cat release_path.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Run newsite/build.py, add publishing assets, gate the output
+        if: ${{ github.event.inputs.mode != 'prebuilt' }}
+        run: |
+          python3 publishing/build.py --release "${{ steps.rel.outputs.path }}" --out _site --work _work
+
+      - name: Manual prebuilt-folder mode (rollback)
+        if: ${{ github.event.inputs.mode == 'prebuilt' }}
+        run: |
+          test -d "${{ github.event.inputs.prebuilt_dir }}"
+          REL=$(python3 -c "import json; print(json.load(open('releases/latest.json'))['path'].rstrip('/'))")
+          python3 publishing/build.py --release "$REL" --out _site --work _work --prebuilt "${{ github.event.inputs.prebuilt_dir }}"
+
+      - name: Four gates on the final output
+        run: |
+          REL=$(python3 -c "import json,pathlib; p=pathlib.Path('releases/latest.json'); print(json.loads(p.read_text())['path'].rstrip('/') if p.exists() else 'releases/v0.19.4')")
+          python3 publishing/gates/run_gates.py --site-dir _site --release "$REL" --db _work/desk/desk.db
+
+      - name: Browser tests (issue filing off)
+        env:
+          PUBLISHING_FILE_ISSUES: "0"
+        run: python3 publishing/browser/run_browser_tests.py --site-dir _site --report-dir reports
+
+      - name: Upload Pages artifact
+        if: vars.SITE43_CUTOVER == '1'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: vars.SITE43_CUTOVER == '1' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

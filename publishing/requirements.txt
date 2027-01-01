@@ -1,0 +1,4 @@
+pillow
+playwright
+pyyaml
+pytest
