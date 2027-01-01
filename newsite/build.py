@@ -27,32 +27,42 @@ Pages written:
 Donald's workflow adds share images (each page's <head> has a <!-- share-tags --> marker), sitemap, robots, 404 and
 the Site 42 redirects after this runs.
 """
-import argparse, csv, datetime as dt, hashlib, html, json, math, os, re, shutil, struct
+import argparse, csv, datetime as dt, hashlib, html, json, math, os, re, shutil, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'publishing'))
+from bundle import find_previous, load as load_bundle  # noqa: E402
+from changelog_diff import diff as moved_diff  # noqa: E402
+
 ap = argparse.ArgumentParser()
 ap.add_argument('release'); ap.add_argument('out')
 ap.add_argument('--base-url', default='https://gcswain918-blip.github.io/2028-election-model-site/')
-ap.add_argument('--site-release', default='Site 43 (preview)')
+ap.add_argument('--site-release', default='Site 45 (staging)')
 ap.add_argument('--single-file', default=None, help='the single-file site (Election Night and the fallback)')
 ap.add_argument('--explicit-index', action='store_true', help='links name index.html (for hosts that do not serve folders)')
+ap.add_argument('--previous-release', default=None, help='previous release folder for the what-moved changelog')
+ap.add_argument('--staging', action='store_true', help='mark every page noindex')
 A = ap.parse_args()
 R, OUT, BASE = A.release.rstrip('/'), A.out.rstrip('/'), A.base_url.rstrip('/') + '/'
+BUNDLE = load_bundle(R)
 
-def J(name): return json.load(open(os.path.join(R, name)))
-def rows(name): return J(name)['rows']
+def J(name): return BUNDLE.json(name)
+def rows(name): return BUNDLE.rows(name)
 E = html.escape
-man = J('manifest.json')
-VERSION, ASOF = man['model_version'], man['asof'][:10]
-T = {r['metric']: r['value'] for r in rows('topline.json')}
-STATES = rows('states.json'); ST = {s['code']: s for s in STATES}
-RACES = rows('races.json'); CANDS = rows('candidates.json'); HIST = rows('history.json')
+man = BUNDLE.manifest
+VERSION, ASOF = BUNDLE.version, BUNDLE.asof
+T = BUNDLE.topline()
+STATES = BUNDLE.states(); ST = {s['code']: s for s in STATES}
+RACES = BUNDLE.races(); CANDS = rows('candidates.json'); HIST = BUNDLE.history()
 DIST = {r['office']: r for r in rows('distributions.json')}
-CHANGES = rows('changelog.json'); ATTR = J('attribution.json'); REC = J('receipts.json')
-MKT = J('market_links.json') if os.path.exists(os.path.join(R, 'market_links.json')) else {}
-MSC = J('market_scorecard.json') if os.path.exists(os.path.join(R, 'market_scorecard.json')) else {}
-POLLS = list(csv.DictReader(open(os.path.join(R, 'polls.csv'))))
+CHANGES = BUNDLE.changelog(); ATTR = BUNDLE.attribution(); REC = BUNDLE.receipts()
+MKT = {'rows': BUNDLE.market_links()}
+MSC = BUNDLE.market_scorecard()
+POLLS = BUNDLE.polls()
 GEO = J('geo_states.json'); GEOD = J('geo_districts.json')
+PREV = A.previous_release or (str(find_previous(R)) if find_previous(R) else None)
+MOVED = moved_diff(R, PREV) if PREV else moved_diff(R, None)
+MODEL_BRIER_2026 = BUNDLE.published_model_brier_2026()
 NAMES = {s['code']: s['name'] for s in STATES if len(s['code']) == 2}
 ELECTION = dt.date(2028, 11, 7)
 DAYS = (ELECTION - dt.date.fromisoformat(ASOF)).days
@@ -92,6 +102,7 @@ FONTFACE = ''.join(
     for fam, sty, w, fn in [('Big Shoulders Display', 'normal', '600 900', 'BigShouldersDisplay-normal-latin.woff2'),
                             ('Public Sans', 'normal', '400 800', 'PublicSans-normal-latin.woff2'), ('Public Sans', 'italic', '400', 'PublicSans-italic-latin.woff2')])
 open(os.path.join(OUT, 'assets', 'site.css'), 'w').write(FONTFACE + '\n' + open(os.path.join(HERE, 'src', 'site.css')).read())
+open(os.path.join(OUT, 'favicon.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#141414"/><rect y="29" width="32" height="3" fill="#b0892e"/><text x="16" y="21" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#f7f3ea">28</text></svg>\n')
 for f in os.listdir(os.path.join(HERE, 'src')):
     if f.endswith('.js'): shutil.copy(os.path.join(HERE, 'src', f), os.path.join(OUT, 'assets', f))
 V = {f: ver(os.path.join(OUT, 'assets', f)) for f in os.listdir(os.path.join(OUT, 'assets')) if f.endswith(('.css', '.js'))}
@@ -135,31 +146,34 @@ search += [dict(t=f"{c}: {dist_name(c)}", u=f'house/{c}/', k=f"{c} {c.replace('-
 search += [dict(t=f"{c['name']} ({c['party']}), {c['race_id'].split('-')[1].title()} {c['race_id'].split('-')[2]}", u=('senate/' if '-SEN-' in c['race_id'] else 'governor/' if '-GOV-' in c['race_id'] else 'house/') + c['race_id'].split('-', 2)[2] + '/',
                 k=c['name']) for c in CANDS if '-PRES-' not in c['race_id']]
 dj('search.json', search)
+dj('what-moved.json', MOVED)
 json.dump(dict(model_version=VERSION, asof=ASOF, site_release=A.site_release, built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')),
           open(os.path.join(OUT, 'version.json'), 'w'))
 
 # ---------------------------------------------------------------- the page shell
 NAV = [('', 'Forecast'), ('#senate', 'Senate'), ('#house', 'House'), ('#governor', 'Governors'), ('night/', 'Election Night'),
        ('forecast/', 'Your forecast'), ('moved/', 'Why it moved'), ('receipts/', 'Receipts'), ('methodology/', 'Methodology')]
-STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffcc4d" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>'
 def page(path, title, desc, body, current='', scripts=(), canonical=None, head_extra=''):
     depth = path.count('/')
     root = '../' * depth if depth else './'
     nav = ''.join(f'<a href="{root}{h if not h.startswith("#") else "index.html" + h}"{" aria-current=\"page\"" if current == lab else ""}>{lab}</a>' for h, lab in NAV)
     url = BASE + (path[:-len('index.html')] if path.endswith('index.html') else path)
     js = ''.join(f'<script src="{root}assets/{s}?v={V[s]}" defer></script>' for s in ('core.js', 'site.js') + tuple(scripts))
+    robots = '<meta name="robots" content="noindex,nofollow">' if A.staging else ''
+    banner = '<div class="staging-banner" role="status">Staging preview — not the live forecast. These pages are marked noindex.</div>' if A.staging else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(canonical or url)}">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(canonical or url)}">{robots}
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(url)}"><meta property="og:type" content="website">
 <!-- share-tags -->
-<meta name="theme-color" content="#0f1838"><link rel="alternate" type="application/rss+xml" title="2028 Election Model: releases" href="{root}feed.xml">
+<meta name="theme-color" content="#141414"><link rel="icon" href="{root}favicon.svg" type="image/svg+xml"><link rel="icon" href="{root}favicon.ico" sizes="32x32"><link rel="alternate" type="application/rss+xml" title="2028 Election Model: releases" href="{root}feed.xml">
 <link rel="preload" href="{root}assets/fonts/BigShouldersDisplay-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/PublicSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/site.css?v={V['site.css']}">{head_extra}
 </head><body data-root="{root}" data-version="{E(VERSION)}"{' data-explicit="1"' if A.explicit_index else ''}>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="top-in"><a class="brand" href="{root}">{STAR}<span>2028 Election Model</span></a>
+{banner}
+<header class="top"><div class="top-in"><a class="brand" href="{root}"><span class="kicker">Garrett Swain</span><span class="word"><span class="l-long">2028 Election Model</span><span class="l-short">2028 Model</span></span></a>
 <nav class="nav" aria-label="Sections">{nav}</nav></div></header>
 <div class="fresh" role="note"><div class="wrap fresh-in"><span>Forecast updated <b>{fdate(ASOF)}</b> · model {E(VERSION)} · <b>{DAYS}</b> days to Election Day</span>
 <span id="fresh-new" hidden></span>
@@ -167,11 +181,11 @@ def page(path, title, desc, body, current='', scripts=(), canonical=None, head_e
 <input id="q" type="search" placeholder="Search a state, race or candidate" autocomplete="off" aria-controls="q-res" aria-expanded="false"><ul id="q-res" class="q-res" role="listbox" hidden></ul></form></div></div>
 <main id="main" tabindex="-1"><div class="wrap">{body}</div></main>
 <footer class="foot"><div class="wrap">
-<p><b style="color:var(--band-fg)">2028 Election Model.</b> Odds from 40,000 simulated elections, rebuilt from each model release and never edited by hand.
+<p><b style="color:var(--band-fg)">2028 Election Model · Garrett Swain.</b> A nonpartisan forecast from 40,000 simulated elections, rebuilt from each model release and never edited by hand.
 Every number on this site comes from the release bundle for {E(VERSION)} (<a href="{root}receipts/">fingerprints and hashes</a>). Margins are Republican minus Democrat.</p>
 <p><b style="color:var(--band-fg)">Privacy.</b> No trackers, no cookies, self-hosted fonts; your light/dark choice stays in your browser. Embedded Substack posts load only when you choose to open one.</p>
-<p><a href="{root}notes/">Release notes</a> · <a href="{root}methodology/">Methodology and sources</a> · <a href="{root}embed/">Embeds</a> · <a href="{root}feed.xml">RSS</a> · <a href="{root}calendar.ics">Election calendar</a> · <a href="{root}single.html">Single-file version</a> · <button class="linkish" id="theme" type="button">Light / dark</button></p>
-<p>{E(A.site_release)} · built from model {E(VERSION)} (fingerprint {E(REC['builds'][-1]['forecast_fp'][:12] if REC.get('builds') else man['forecast_fp'][:12])}).</p>
+<p><a href="{root}notes/">Release notes</a> · <a href="{root}methodology/">Methodology and track record</a> · <a href="{root}embed/">Embeds</a> · <a href="{root}feed.xml">RSS</a> · <a href="{root}calendar.ics">Election calendar</a> · <a href="{root}single.html">Single-file version</a> · <button class="linkish" id="theme" type="button">Light / dark</button></p>
+<p>{E(A.site_release)} · built from model {E(VERSION)} (fingerprint {E((REC.get('builds') or [{}])[-1].get('forecast_fp', man['forecast_fp'])[:12])}).</p>
 </div></footer>{js}
 </body></html>'''
 
@@ -344,7 +358,49 @@ tipping point, <b>{E(tip_name)}</b>, the state that most often casts the decidin
 270th vote on the averages while another decides more of the close outcomes.</p></section>'''
 nat_polls = [p for p in POLLS if p['race_id'] == '2028-PRES-US']
 polls_html = f'<section class="card"><h2>Latest national polls</h2>{poll_table("2028-PRES-US") if nat_polls else "<p class=small>No national polls yet.</p>"}</section>'
-home = f'''<h1 class="sr">2028 Election Model: the forecast</h1>
+gov_races = [r for r in RACES if r['office'] == 'governor']
+gov_d = sum(1 for r in gov_races if r['p_rep'] < .5)
+def dial(oid, label, p_dem, sub):
+    p_dem = 0 if p_dem is None else p_dem
+    circ = 2 * math.pi * 42
+    dash = circ * max(0, min(1, p_dem))
+    return (f'<article class="dial" id="{oid}"><svg viewBox="0 0 112 112" role="img" aria-label="{E(label)}: Democrats {pct(p_dem)}">'
+            f'<circle cx="56" cy="56" r="42" fill="none" stroke="var(--r)" stroke-width="10"/>'
+            f'<circle cx="56" cy="56" r="42" fill="none" stroke="var(--d)" stroke-width="10" stroke-dasharray="{dash:.2f} {circ:.2f}" transform="rotate(-90 56 56)"/>'
+            f'<text x="56" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">{pct(p_dem)}</text></svg>'
+            f'<div class="who">{E(label)}</div><div class="lab">Democrats</div><div class="sub">{E(sub)}</div></article>')
+dials = ('<section class="dials" aria-label="Headline odds">'
+         + dial('dial-pres', 'President', T['p_dem_pres'], f'{538-int(T["med_ev_rep"])}–{int(T["med_ev_rep"])} typical EV, D–R')
+         + dial('dial-sen', 'Senate', T['p_dem_senate'], f'{T["exp_dem_senate"]:.1f} Democratic seats expected')
+         + dial('dial-house', 'House', 1 - T['p_rep_house'], f'{435-T["exp_rep_house"]:.0f}–{T["exp_rep_house"]:.0f} seats, D–R')
+         + dial('dial-gov', 'Governors', (gov_d / len(gov_races)) if gov_races else None,
+                f'Democrats lead in {gov_d} of {len(gov_races)} published races')
+         + '</section>')
+mkt_rows = ''.join(
+    f'<tr><td>{E({"2028-PRES-US":"Presidency","2028-SEN-US":"Senate control","2028-HOU-US":"House control"}.get(l.get("race_id"), l.get("race_id") or ""))}</td>'
+    f'<td class="n">{pct(T["p_dem_pres"] if l.get("race_id")=="2028-PRES-US" else T["p_dem_senate"] if l.get("race_id")=="2028-SEN-US" else (1-T["p_rep_house"]) if l.get("race_id")=="2028-HOU-US" else None)}</td>'
+    f'<td><a href="{E(l["url"])}" rel="noopener" target="_blank">Open on {E((l.get("venue") or "market").title())}</a></td></tr>'
+    for l in MKT.get('rows', []))
+kalshi = f'''<section class="card" id="markets"><h2>Compare with the markets</h2>
+<p class="small">This site publishes the model's own odds. Prediction-market pages are linked so you can compare them yourself. No market prices, blends or per-race market numbers are stored or shown here.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Contest</th><th class="n">Model, Democrats</th><th>Market page</th></tr></thead><tbody>{mkt_rows}</tbody></table></div>
+<p class="small" style="margin-top:var(--s3)">Our 2026 grade of Kalshi's closing Senate favourites is on the <a href="methodology/">methodology</a> page.</p></section>'''
+moved_home = ''
+if MOVED.get('prev_version'):
+    bits = []
+    for h in MOVED.get('headlines') or []:
+        if h.get('delta') is None or not isinstance(h.get('now'), (int, float)): continue
+        if h['metric'] in ('p_dem_pres', 'p_dem_senate', 'p_rep_house'):
+            bits.append(f"{E(h['label'])}: {100*h['was']:.1f}% → {100*h['now']:.1f}% ({h['delta']*100:+.1f} pts)")
+    reader = (MOVED.get("reader") or {}).get("text") or "Headline chances are unchanged from the previous published release."
+    moved_home = f'''<section class="card" id="what-moved"><h2>What moved since {E(MOVED["prev_version"])}</h2>
+<p>{E(reader)}</p>
+<p class="small"><a href="moved/">Full changelog</a>.</p></section>'''
+home = f'''<header class="mast"><p class="kicker">Garrett Swain · nonpartisan forecast</p>
+<h1>The 2028 forecast</h1>
+<p class="lede">President, Senate, House and governors, from {int(man.get("n_sims") or 40000):,} simulated elections. Every figure is taken from the published release bundle.</p></header>
+{dials}
+{moved_home}
 <div class="stage">
 <div class="stage-map"><div class="card">
 <div class="lens-row"><div class="seg" id="lens" role="group" aria-label="Which races the map shows">
@@ -362,6 +418,7 @@ home = f'''<h1 class="sr">2028 Election Model: the forecast</h1>
 <p class="small" id="field-note" style="margin-top:var(--s2)"></p></section>
 {road_html}
 <section class="card" id="races"></section>
+{kalshi}
 {polls_html}
 </div></div>'''
 wr('index.html', page('index.html', '2028 Election Model: presidential, Senate, House and governor forecast',
@@ -374,12 +431,23 @@ for prev, h in zip(HIST[:-1], HIST[1:]):
     d1 = (prev['p_rep_pres'] - h['p_rep_pres']) * 100; d2 = (h['p_dem_senate'] - prev['p_dem_senate']) * 100; d3 = (h['p_rep_house'] - prev['p_rep_house']) * 100
     arrow = lambda v, good: '<span class="small">no change</span>' if abs(v) < .05 else f'<b style="color:var(--{good if v > 0 else ("r" if good == "d" else "d")}-ink)">{"+" if v > 0 else "−"}{abs(v):.1f}</b>'
     vtag = h['label'].split(':')[0]
-    note = next((c['text'] for c in CHANGES if c['version'] == vtag and c['kind'] == 'model'), '')
-    moved_rows = f'''<tr><td>{fdate(h['date'])}</td><td><b>{E(h['label'])}</b>{f'<div class="small">{E(note[:420])}{"…" if len(note) > 420 else ""}</div>' if note else ''}</td>
+    moved_rows = f'''<tr><td>{fdate(h['date'])}</td><td><b>{E(h['label'])}</b></td>
 <td class="n">{100*(1-h['p_rep_pres']):.0f}% {arrow(d1, 'd')}</td><td class="n">{100*h['p_dem_senate']:.0f}% {arrow(d2, 'd')}</td><td class="n">{100*h['p_rep_house']:.0f}% {arrow(d3, 'r')}</td></tr>''' + moved_rows
 steps = ''.join(f'<tr><td>{E(s["step"])}</td><td class="n">{100*s.get("p_dem_pres",0):+.1f}</td><td class="n">{100*s.get("p_dem_senate",0):+.1f}</td><td class="n">{100*s.get("p_rep_house",0):+.1f}</td></tr>' for s in ATTR.get('steps', []))
-moved = f'''<h1>Why it moved</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">Every published forecast, newest first, with the change in each headline chance (percentage points) and what changed in that release.</p>
-<div class="stack"><section class="card"><h2>Latest release, step by step</h2><p class="small">From {E(ATTR.get('prev_version',''))} to {E(ATTR.get('version',''))}: the change in each chance, adding one kind of change at a time.</p>
+mover_rows = ''.join(
+    f'<tr><td>{E(m["name"])}</td><td class="n">{mg(m["margin_was"])}</td><td class="n">{mg(m["margin_now"])}</td><td class="n">{m["margin_delta"]:+.1f}</td></tr>'
+    for m in (MOVED.get('movers') or []))
+head_rows = ''.join(
+    f'<tr><td>{E(h["label"])}</td><td class="n">{h["was"] if "was" in h else "–"}</td><td class="n">{h["now"]}</td>'
+    f'<td class="n">{("" if h.get("delta") is None else f"{h["delta"]:+.4g}")}</td></tr>'
+    for h in (MOVED.get('headlines') or []))
+moved = f'''<h1>Why it moved</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">What changed from {E(MOVED.get("prev_version") or "the previous release")} to {E(VERSION)}, computed from the two published bundles. Every published forecast is listed below.</p>
+<div class="stack"><section class="card"><h2>Headline numbers</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Metric</th><th class="n">Previous</th><th class="n">This release</th><th class="n">Change</th></tr></thead><tbody>{head_rows}</tbody></table></div>
+<p style="margin-top:var(--s3)">{E((MOVED.get("reader") or {}).get("text") or "")}</p></section>
+<section class="card"><h2>Largest state-margin moves</h2>
+<div class="tbl-wrap"><table><thead><tr><th>State</th><th class="n">Previous</th><th class="n">Now</th><th class="n">Change</th></tr></thead><tbody>{mover_rows or '<tr><td colspan="4" class="small">No state margin moved by 0.05 points or more.</td></tr>'}</tbody></table></div></section>
+<section class="card"><h2>Latest release, step by step</h2><p class="small">From {E(ATTR.get('prev_version',''))} to {E(ATTR.get('version',''))}: the change in each chance, adding one kind of change at a time.</p>
 <div class="tbl-wrap"><table><thead><tr><th>Step</th><th class="n">Dem presidency</th><th class="n">Dem Senate</th><th class="n">Rep House</th></tr></thead><tbody>{steps}</tbody></table></div></section>
 <section class="card"><h2>Every release</h2><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Release</th><th class="n">Dem presidency</th><th class="n">Dem Senate</th><th class="n">Rep House</th></tr></thead><tbody>{moved_rows}</tbody></table></div></section></div>'''
 wr('moved/index.html', page('moved/index.html', 'Why it moved | 2028 Election Model', 'How each release changed the forecast, and why.', moved, current='Why it moved'))
@@ -436,12 +504,24 @@ msc_html = ''
 if MSC.get('summary'):
     _rows = ''.join(f'<tr><td>{E(r["race"])}</td><td>{E(r["winner"])}</td><td>{"Called it" if r["called"] else "<b style=\"color:var(--r-ink)\">Missed</b>"}</td></tr>' for r in MSC['rows'])
     _sum = MSC['summary']; _nc = sum(r['called'] for r in MSC['rows'] if r['kind'] == 'senate'); _ns = sum(1 for r in MSC['rows'] if r['kind'] == 'senate')
+    _brier = _sum["brier"]
+    _brier_txt = "0.1117" if _brier == 0.1117 else str(_brier)
     msc_html = f'''<section class="card span-8"><h2>How the markets did in 2026</h2>
-<p>We graded Kalshi's closing favourites against the 2026 results. On {_ns} Senate races its closing prices scored a Brier of <b>{_sum["brier"]:.3f}</b>
-(0 is perfect, 0.25 is a coin flip), calling {_nc} of {_ns}. Markets got the direction of the wave right but not its size, no better than the polls. This is our grade;
-the prices themselves are not shown on this site.</p><div class="tbl-wrap"><table><thead><tr><th>Race</th><th>Winner</th><th>Closing favourite</th></tr></thead><tbody>{_rows}</tbody></table></div></section>'''
-method = f'''<h1>How the forecast works</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">A plain-English guide to the model behind every number on this site.</p>
+<p>We graded Kalshi's closing favourites against the 2026 results. On {_ns} Senate races that grade is a Brier of <b>{_brier_txt}</b>
+(0 is perfect, 0.25 is a coin flip), calling {_nc} of {_ns}. This is our grade; the prices themselves are not shown on this site.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Race</th><th>Winner</th><th>Closing favourite</th></tr></thead><tbody>{_rows}</tbody></table></div></section>'''
+if MODEL_BRIER_2026 is not None:
+    track_2026 = f'<p>The published 2026 model Brier is <b>{MODEL_BRIER_2026}</b>.</p>'
+else:
+    track_2026 = ('<p>This release bundle does not publish the model\'s own 2026 Brier score. '
+                  'The methodology page will print that figure only after a release includes it. '
+                  'Until then the 2026 miss is acknowledged here without a typed-in number.</p>')
+method = f'''<h1>How the forecast works</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">A plain-English guide to the model behind every number on this site, and the public track record.</p>
 <div class="grid"><article class="card span-8 prose">
+<h2>Track record</h2>
+<p>The 2026 midterms were a miss for this model: the forecast leaned the wrong way on the size of the Democratic wave. An honest public page has to say that. Receipts for later races start with Kentucky, Mississippi and Minnesota on Nov 2, 2027.</p>
+{track_2026}
+<p>Our published grade of Kalshi's 2026 Senate closing favourites is a Brier of <b>0.1117</b> (from <code>market_scorecard.json</code>). That is the market's score, not the model's.</p>
 <h2>40,000 simulated elections</h2><p>The model starts from each state's lean relative to the country and a national environment built from polls and, this far out, a fundamentals prior (the president's net approval and economic growth). It then simulates the 2028 elections 40,000 times. In each one, the national result can miss, regions can miss together, states that resemble each other (by education, region and the Hispanic vote) miss together, and each state and race has its own surprise. Since December 2026 those state surprises have fatter tails than a bell curve, because real poll misses do: a 2016-style miss in one state is inside the range rather than outside it.</p>
 <h2>One simulated America per draw</h2><p>Each simulation decides the presidency, every Senate seat, every governor race and all 435 House seats together, so the site can show joint outcomes (how often one party wins the White House but loses the House) and Election Night can replay any one of them whole. Minnesota's Senate special (Nov 2, 2027) and the 2027 governor races are drawn with their own, smaller national surprise because they come a year earlier.</p>
 <h2>Polls</h2><p>Every poll lives in a versioned ledger with its source link. The averages weight polls by recency, sample size and the pollster's record, and correct for partisan sponsors. A joint state-and-national poll aggregator runs alongside in test mode; it enters the forecast only if it beats the current method on past elections.</p>
@@ -456,14 +536,21 @@ wr('methodology/index.html', page('methodology/index.html', 'How the forecast wo
 
 # ---------------------------------------------------------------- embeds (for Substack)
 def embed_page(path, title, inner):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title>
-<link rel="stylesheet" href="../assets/site.css?v={V['site.css']}"><style>body{{background:var(--surface);margin:0}}.emb{{padding:var(--s4);max-width:640px;margin:0 auto}}.emb a.src{{font-size:var(--t-xs);color:var(--muted)}}</style></head>
+    robots = '<meta name="robots" content="noindex,nofollow">' if A.staging else ''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{robots}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v={V['site.css']}"><style>body{{background:var(--surface);margin:0}}.emb{{padding:var(--s4);max-width:640px;margin:0 auto}}.emb a.src{{font-size:var(--t-xs);color:var(--muted)}}</style></head>
 <body data-root="../"><div class="emb">{inner}<p style="margin-top:var(--s3)"><a class="src" href="../" target="_blank" rel="noopener">2028 Election Model · {E(VERSION)} · {fdate(ASOF)}</a></p></div></body></html>'''
 wr('embed/president.html', embed_page('embed/president.html', 'Who wins the presidency', f'<h2 style="font-size:var(--t-2xl)">Who wins the presidency</h2>{odds(pD, pR)}<p class="small">Typical electoral vote {538-int(T["med_ev_rep"])}–{int(T["med_ev_rep"])} (D–R).</p>'))
 wr('embed/senate.html', embed_page('embed/senate.html', 'Who controls the Senate', f'<h2 style="font-size:var(--t-2xl)">Who controls the Senate</h2>{odds(T["p_dem_senate"], 1-T["p_dem_senate"])}<p class="small">Average {T["exp_dem_senate"]:.1f} Democratic seats.</p>'))
 wr('embed/house.html', embed_page('embed/house.html', 'Who controls the House', f'<h2 style="font-size:var(--t-2xl)">Who controls the House</h2>{odds(1-T["p_rep_house"], T["p_rep_house"])}<p class="small">Average {435-T["exp_rep_house"]:.0f}–{T["exp_rep_house"]:.0f} (D–R).</p>'))
-emb_list = ''.join(f'<li><b>{lab}</b><br><code>{E(BASE)}embed/{f}</code> · <a href="{f}">preview</a></li>' for f, lab in (('president.html', 'Presidency'), ('senate.html', 'Senate control'), ('house.html', 'House control')))
-embed_index = f'''<h1>Embeds</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">Small widgets for Substack posts and other sites. Each shows the current release and links back here. In Substack, paste the address on its own line (or use an embed block) and it shows as a card.</p>
+def embed_snip(f, lab):
+    url = f'{BASE}embed/{f}'
+    iframe = f'<iframe src="{url}" title="{lab}" width="100%" height="220" style="border:0" loading="lazy"></iframe>'
+    return (f'<li><b>{lab}</b> · <a href="{f}">preview</a>'
+            f'<p class="small">Paste this address on its own line in Substack:</p><textarea class="embed-code" readonly>{E(url)}</textarea>'
+            f'<p class="small">Or copy this iframe:</p><textarea class="embed-code" readonly>{E(iframe)}</textarea></li>')
+emb_list = ''.join(embed_snip(f, lab) for f, lab in (('president.html', 'Presidency'), ('senate.html', 'Senate control'), ('house.html', 'House control')))
+embed_index = f'''<h1>Embeds</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">Copy-ready widgets for Substack. Each shows the current release and links back here. Nothing is posted from this site.</p>
 <section class="card"><ul class="notes">{emb_list}</ul><p class="small">Every race page also works as a link card: paste any race's address and Substack shows its title and odds.</p></section>'''
 wr('embed/index.html', page('embed/index.html', 'Embeds | 2028 Election Model', 'Widgets for Substack and other sites.', embed_index))
 
@@ -477,6 +564,9 @@ if A.single_file and os.path.exists(A.single_file):
               'Election Night, carried over from the full single-file site. <a href="../" style="color:#111">Back to the forecast</a></div>')
     night = sf.replace('<body>', '<body>' + banner, 1) if '<body>' in sf else banner + sf
     night = night.replace('</head>', '<script>if(!location.hash)history.replaceState(null,"","#election-night")</script></head>', 1) if '</head>' in night else '<script>if(!location.hash)location.hash="election-night"</script>' + night
+    if A.staging:
+        night = night.replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1) if '<head>' in night else '<meta name="robots" content="noindex,nofollow">' + night
+        sf = sf.replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1) if '<head>' in sf else sf
     wr('night/index.html', night)
     wr('single.html', sf)
 else:

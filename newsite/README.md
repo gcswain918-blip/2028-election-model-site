@@ -1,5 +1,7 @@
 # newsite: the public site, built from a release bundle
 
+Site 45 restyles this build as Garrett Swain's newsroom forecast. Bundle reads go through `publishing/bundle.py`.
+
     python newsite/build.py release/<version> <out folder> [--single-file site/index.html] [--base-url URL] [--site-release "Site 43"]
 
 Plain HTML/CSS/JS, no framework, no server; every number from the release bundle (schema 1.2.0). Pages: the Stage
