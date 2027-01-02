@@ -369,12 +369,18 @@ def dial(oid, label, p_dem, sub):
             f'<circle cx="56" cy="56" r="42" fill="none" stroke="var(--d)" stroke-width="10" stroke-dasharray="{dash:.2f} {circ:.2f}" transform="rotate(-90 56 56)"/>'
             f'<text x="56" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">{pct(p_dem)}</text></svg>'
             f'<div class="who">{E(label)}</div><div class="lab">Democrats</div><div class="sub">{E(sub)}</div></article>')
+def gov_tile():
+    # Governors are separate races, not one chamber: a count, not a chance, so no ring (Claude, Jan 1, 2027).
+    n27 = sum(1 for r in gov_races if '-2027-' in r['race_id'] or r['race_id'].startswith('2027'))
+    return (f'<article class="dial dial-count" id="dial-gov"><div class="count" aria-label="Democrats favoured in {gov_d} of {len(gov_races)} governor races">'
+            f'<b>{gov_d}</b><span>of {len(gov_races)}</span></div><div class="who">Governors</div><div class="lab">Democrats favoured</div>'
+            f'<div class="sub">{len(gov_races)} races{f", {n27} in 2027" if n27 else ""}</div></article>')
+house_r = round(T['exp_rep_house'])
 dials = ('<section class="dials" aria-label="Headline odds">'
          + dial('dial-pres', 'President', T['p_dem_pres'], f'{538-int(T["med_ev_rep"])}–{int(T["med_ev_rep"])} typical EV, D–R')
          + dial('dial-sen', 'Senate', T['p_dem_senate'], f'{T["exp_dem_senate"]:.1f} Democratic seats expected')
-         + dial('dial-house', 'House', 1 - T['p_rep_house'], f'{435-T["exp_rep_house"]:.0f}–{T["exp_rep_house"]:.0f} seats, D–R')
-         + dial('dial-gov', 'Governors', (gov_d / len(gov_races)) if gov_races else None,
-                f'Democrats lead in {gov_d} of {len(gov_races)} published races')
+         + dial('dial-house', 'House', 1 - T['p_rep_house'], f'{435-house_r}–{house_r} seats, D–R')
+         + gov_tile()
          + '</section>')
 mkt_rows = ''.join(
     f'<tr><td>{E({"2028-PRES-US":"Presidency","2028-SEN-US":"Senate control","2028-HOU-US":"House control"}.get(l.get("race_id"), l.get("race_id") or ""))}</td>'
@@ -394,13 +400,12 @@ if MOVED.get('prev_version'):
             bits.append(f"{E(h['label'])}: {100*h['was']:.1f}% → {100*h['now']:.1f}% ({h['delta']*100:+.1f} pts)")
     reader = (MOVED.get("reader") or {}).get("text") or "Headline chances are unchanged from the previous published release."
     moved_home = f'''<section class="card" id="what-moved"><h2>What moved since {E(MOVED["prev_version"])}</h2>
-<p>{E(reader)}</p>
-<p class="small"><a href="moved/">Full changelog</a>.</p></section>'''
+<p>{E(' '.join([x for x in re.split(r'(?<=[.!?])\s+', reader) if not x.startswith('From ')][:3]))}</p>
+<p class="small"><a href="moved/">Everything that moved, and why</a>.</p></section>'''
 home = f'''<header class="mast"><p class="kicker">Garrett Swain · nonpartisan forecast</p>
 <h1>The 2028 forecast</h1>
 <p class="lede">President, Senate, House and governors, from {int(man.get("n_sims") or 40000):,} simulated elections. Every figure is taken from the published release bundle.</p></header>
 {dials}
-{moved_home}
 <div class="stage">
 <div class="stage-map"><div class="card">
 <div class="lens-row"><div class="seg" id="lens" role="group" aria-label="Which races the map shows">
@@ -420,7 +425,8 @@ home = f'''<header class="mast"><p class="kicker">Garrett Swain · nonpartisan f
 <section class="card" id="races"></section>
 {kalshi}
 {polls_html}
-</div></div>'''
+</div></div>
+{moved_home}'''
 wr('index.html', page('index.html', '2028 Election Model: presidential, Senate, House and governor forecast',
                       f"Forecast of the 2028 elections from 40,000 simulated elections: {leader(pR)[0]} {pct(leader(pR)[1])} to win the presidency, Democrats {pct(T['p_dem_senate'])} for the Senate, {'Republicans' if T['p_rep_house']>=.5 else 'Democrats'} {pct(max(T['p_rep_house'],1-T['p_rep_house']))} for the House.",
                       home, current='Forecast', scripts=('stage.js',)))
@@ -431,7 +437,8 @@ for prev, h in zip(HIST[:-1], HIST[1:]):
     d1 = (prev['p_rep_pres'] - h['p_rep_pres']) * 100; d2 = (h['p_dem_senate'] - prev['p_dem_senate']) * 100; d3 = (h['p_rep_house'] - prev['p_rep_house']) * 100
     arrow = lambda v, good: '<span class="small">no change</span>' if abs(v) < .05 else f'<b style="color:var(--{good if v > 0 else ("r" if good == "d" else "d")}-ink)">{"+" if v > 0 else "−"}{abs(v):.1f}</b>'
     vtag = h['label'].split(':')[0]
-    moved_rows = f'''<tr><td>{fdate(h['date'])}</td><td><b>{E(h['label'])}</b></td>
+    note = next((c['text'] for c in CHANGES if c['version'] == vtag and c['kind'] == 'model'), '')
+    moved_rows = f'''<tr><td>{fdate(h['date'])}</td><td><b>{E(h['label'])}</b>{f'<details class="small"><summary>What changed</summary>{E(note)}</details>' if note else ''}</td>
 <td class="n">{100*(1-h['p_rep_pres']):.0f}% {arrow(d1, 'd')}</td><td class="n">{100*h['p_dem_senate']:.0f}% {arrow(d2, 'd')}</td><td class="n">{100*h['p_rep_house']:.0f}% {arrow(d3, 'r')}</td></tr>''' + moved_rows
 steps = ''.join(f'<tr><td>{E(s["step"])}</td><td class="n">{100*s.get("p_dem_pres",0):+.1f}</td><td class="n">{100*s.get("p_dem_senate",0):+.1f}</td><td class="n">{100*s.get("p_rep_house",0):+.1f}</td></tr>' for s in ATTR.get('steps', []))
 mover_rows = ''.join(
@@ -505,7 +512,7 @@ if MSC.get('summary'):
     _rows = ''.join(f'<tr><td>{E(r["race"])}</td><td>{E(r["winner"])}</td><td>{"Called it" if r["called"] else "<b style=\"color:var(--r-ink)\">Missed</b>"}</td></tr>' for r in MSC['rows'])
     _sum = MSC['summary']; _nc = sum(r['called'] for r in MSC['rows'] if r['kind'] == 'senate'); _ns = sum(1 for r in MSC['rows'] if r['kind'] == 'senate')
     _brier = _sum["brier"]
-    _brier_txt = "0.1117" if _brier == 0.1117 else str(_brier)
+    _brier_txt = f'{_brier:.4f}'   # from market_scorecard.json; the gates check the published value
     msc_html = f'''<section class="card span-8"><h2>How the markets did in 2026</h2>
 <p>We graded Kalshi's closing favourites against the 2026 results. On {_ns} Senate races that grade is a Brier of <b>{_brier_txt}</b>
 (0 is perfect, 0.25 is a coin flip), calling {_nc} of {_ns}. This is our grade; the prices themselves are not shown on this site.</p>
@@ -521,7 +528,7 @@ method = f'''<h1>How the forecast works</h1><p class="lede" style="margin-block:
 <h2>Track record</h2>
 <p>The 2026 midterms were a miss for this model: the forecast leaned the wrong way on the size of the Democratic wave. An honest public page has to say that. Receipts for later races start with Kentucky, Mississippi and Minnesota on Nov 2, 2027.</p>
 {track_2026}
-<p>Our published grade of Kalshi's 2026 Senate closing favourites is a Brier of <b>0.1117</b> (from <code>market_scorecard.json</code>). That is the market's score, not the model's.</p>
+{f"<p>Our published grade of Kalshi's 2026 Senate closing favourites is a Brier of <b>{MSC['summary']['brier']:.4f}</b>. That is the market's score, not the model's.</p>" if MSC.get('summary') else ''}
 <h2>40,000 simulated elections</h2><p>The model starts from each state's lean relative to the country and a national environment built from polls and, this far out, a fundamentals prior (the president's net approval and economic growth). It then simulates the 2028 elections 40,000 times. In each one, the national result can miss, regions can miss together, states that resemble each other (by education, region and the Hispanic vote) miss together, and each state and race has its own surprise. Since December 2026 those state surprises have fatter tails than a bell curve, because real poll misses do: a 2016-style miss in one state is inside the range rather than outside it.</p>
 <h2>One simulated America per draw</h2><p>Each simulation decides the presidency, every Senate seat, every governor race and all 435 House seats together, so the site can show joint outcomes (how often one party wins the White House but loses the House) and Election Night can replay any one of them whole. Minnesota's Senate special (Nov 2, 2027) and the 2027 governor races are drawn with their own, smaller national surprise because they come a year earlier.</p>
 <h2>Polls</h2><p>Every poll lives in a versioned ledger with its source link. The averages weight polls by recency, sample size and the pollster's record, and correct for partisan sponsors. A joint state-and-national poll aggregator runs alongside in test mode; it enters the forecast only if it beats the current method on past elections.</p>

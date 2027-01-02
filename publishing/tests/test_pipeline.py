@@ -255,9 +255,15 @@ class RealNewsiteBuild(unittest.TestCase):
         home = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="polls"', home)
         stage = (self.out / "assets" / "stage.js").read_text(encoding="utf-8")
-        self.assertIn("0.1117", stage)
+        # The Brier comes from the bundle (stage.json market_grade), printed to four places, never typed into the script.
+        self.assertIn("toFixed(4)", stage)
         self.assertNotIn("g.brier.toFixed(3)", stage)
         self.assertNotIn("0.112", stage)
+        sj = json.loads((self.out / "data" / "stage.json").read_text(encoding="utf-8")) if (self.out / "data" / "stage.json").exists() else None
+        if sj is not None:
+            self.assertEqual(sj["market_grade"]["brier"], 0.1117)
+        method = (self.out / "methodology" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("0.1117", method)
 
     def test_share_tags_filled(self):
         text = (self.out / "state" / "PA" / "index.html").read_text(encoding="utf-8")
