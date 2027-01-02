@@ -2,6 +2,7 @@
 """sitemap.xml, robots.txt, 404 page, and .nojekyll for GitHub Pages."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -73,6 +74,19 @@ def write_favicon(site: Path) -> None:
 </svg>
 """
     (site / "favicon.svg").write_text(svg, encoding="utf-8")
+    # The carried-over Election Night page has no icon link, so browsers
+    # otherwise request /favicon.ico at the host root.
+    night_page = site / "night" / "index.html"
+    if night_page.is_file():
+        text = night_page.read_text(encoding="utf-8")
+        head = re.search(r"<head(?:\s[^>]*)?>", text, flags=re.I)
+        if head and 'data-night-icon' not in text:
+            links = (
+                '<link data-night-icon rel="icon" href="../favicon.svg" type="image/svg+xml">'
+                '<link data-night-icon rel="icon" href="../favicon.ico" sizes="32x32">'
+            )
+            text = text[:head.end()] + links + text[head.end():]
+            night_page.write_text(text, encoding="utf-8")
     try:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:

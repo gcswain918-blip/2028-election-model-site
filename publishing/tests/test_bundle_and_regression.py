@@ -201,6 +201,8 @@ class StagingNoindex(unittest.TestCase):
             )
             home = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="./favicon.svg"', home)
+            night = (out / "night" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('rel="icon" href="../favicon.svg"', night)
             self.assertNotIn("engine/settings.py", home)
 
 
