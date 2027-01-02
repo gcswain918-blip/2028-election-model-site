@@ -1,49 +1,49 @@
 {
- "version": "v0.19.4",
- "asof": "2026-12-23",
- "prev_version": "v0.19.3",
+ "version": "v0.20",
+ "asof": "2027-01-01",
+ "prev_version": "v0.19.4",
  "headlines": [
   {
    "metric": "p_dem_pres",
    "label": "Democratic chance of the presidency",
-   "now": 0.6583,
+   "now": 0.669,
    "was": 0.6583,
-   "delta": 0.0
+   "delta": 0.010700000000000043
   },
   {
    "metric": "p_rep_pres",
    "label": "Republican chance of the presidency",
-   "now": 0.3391,
+   "now": 0.3286,
    "was": 0.3391,
-   "delta": 0.0
+   "delta": -0.01050000000000001
   },
   {
    "metric": "p_dem_senate",
    "label": "Democratic chance of the Senate",
-   "now": 0.9323,
+   "now": 0.9425,
    "was": 0.9323,
-   "delta": 0.0
+   "delta": 0.010199999999999987
   },
   {
    "metric": "p_rep_house",
    "label": "Republican chance of the House",
-   "now": 0.3913,
-   "was": 0.4046,
-   "delta": -0.013300000000000034
+   "now": 0.3789,
+   "was": 0.3913,
+   "delta": -0.012399999999999967
   },
   {
    "metric": "exp_dem_senate",
    "label": "Expected Democratic Senate seats",
-   "now": 55.5336,
+   "now": 55.7069,
    "was": 55.5336,
-   "delta": 0.0
+   "delta": 0.17329999999999757
   },
   {
    "metric": "exp_rep_house",
    "label": "Expected Republican House seats",
-   "now": 207.9636,
-   "was": 208.818,
-   "delta": -0.8543999999999983
+   "now": 207.1898,
+   "was": 207.9636,
+   "delta": -0.7738000000000227
   },
   {
    "metric": "med_ev_rep",
@@ -59,39 +59,160 @@
    "was": "PA"
   }
  ],
- "movers": [],
+ "movers": [
+  {
+   "code": "VT",
+   "name": "Vermont",
+   "margin_was": -36.51,
+   "margin_now": -36.7,
+   "margin_delta": -0.19000000000000483,
+   "p_rep_was": 0.0,
+   "p_rep_now": 0.0,
+   "p_rep_delta": 0
+  },
+  {
+   "code": "AR",
+   "name": "Arkansas",
+   "margin_was": 25.6,
+   "margin_now": 25.41,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.998,
+   "p_rep_now": 0.998,
+   "p_rep_delta": 0.0
+  },
+  {
+   "code": "CO",
+   "name": "Colorado",
+   "margin_was": -15.52,
+   "margin_now": -15.71,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.027,
+   "p_rep_now": 0.025,
+   "p_rep_delta": -0.0019999999999999983
+  },
+  {
+   "code": "CT",
+   "name": "Connecticut",
+   "margin_was": -18.34,
+   "margin_now": -18.53,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.013,
+   "p_rep_now": 0.011,
+   "p_rep_delta": -0.002
+  },
+  {
+   "code": "DE",
+   "name": "Delaware",
+   "margin_was": -19.2,
+   "margin_now": -19.39,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.01,
+   "p_rep_now": 0.009,
+   "p_rep_delta": -0.0010000000000000009
+  },
+  {
+   "code": "ID",
+   "name": "Idaho",
+   "margin_was": 31.93,
+   "margin_now": 31.74,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.999,
+   "p_rep_now": 0.999,
+   "p_rep_delta": 0.0
+  },
+  {
+   "code": "IL",
+   "name": "Illinois",
+   "margin_was": -15.86,
+   "margin_now": -16.05,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.025,
+   "p_rep_now": 0.023,
+   "p_rep_delta": -0.0020000000000000018
+  },
+  {
+   "code": "IA",
+   "name": "Iowa",
+   "margin_was": 8.22,
+   "margin_now": 8.03,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.857,
+   "p_rep_now": 0.853,
+   "p_rep_delta": -0.0040000000000000036
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky",
+   "margin_was": 25.46,
+   "margin_now": 25.27,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.998,
+   "p_rep_now": 0.998,
+   "p_rep_delta": 0.0
+  },
+  {
+   "code": "LA",
+   "name": "Louisiana",
+   "margin_was": 16.82,
+   "margin_now": 16.63,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.98,
+   "p_rep_now": 0.98,
+   "p_rep_delta": 0.0
+  },
+  {
+   "code": "MA",
+   "name": "Massachusetts",
+   "margin_was": -29.54,
+   "margin_now": -29.73,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.001,
+   "p_rep_now": 0.001,
+   "p_rep_delta": 0.0
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "margin_was": 17.07,
+   "margin_now": 16.88,
+   "margin_delta": -0.19000000000000128,
+   "p_rep_was": 0.982,
+   "p_rep_now": 0.982,
+   "p_rep_delta": 0.0
+  }
+ ],
  "steps": [
   {
    "step": "Settings and model changes",
-   "p_dem_pres": 0.0,
-   "p_dem_senate": 0.0,
-   "p_rep_house": 0.0005
+   "p_dem_pres": 0.0012,
+   "p_dem_senate": 0.0014,
+   "p_rep_house": -0.0011
   },
   {
    "step": "National environment",
-   "p_dem_pres": 0.0,
-   "p_dem_senate": 0.0,
-   "p_rep_house": 0.0
+   "p_dem_pres": 0.0095,
+   "p_dem_senate": 0.0034,
+   "p_rep_house": -0.0113
   },
   {
    "step": "Race-by-race changes",
    "p_dem_pres": 0.0,
-   "p_dem_senate": 0.0,
+   "p_dem_senate": 0.0054,
    "p_rep_house": 0.0
   }
  ],
  "source": "Computed from the published release bundles only.",
  "reader": {
-  "lead": "From v0.19.3 to v0.19.4, here is what the published numbers show.",
+  "lead": "From v0.19.4 to v0.20, here is what the published numbers show.",
   "sentences": [
-   "The Democratic chance of winning the presidency is unchanged at 65.8%.",
-   "The Democratic chance of winning the Senate is unchanged at 93.2%.",
-   "The Republican chance of winning the House moved from 40.5% to 39.1% (down 1.3 points).",
-   "Expected Republican House seats moved from 208.8 to 208.0.",
+   "The Democratic chance of winning the presidency moved from 65.8% to 66.9% (up 1.1 points).",
+   "The Democratic chance of winning the Senate moved from 93.2% to 94.2% (up 1.0 points).",
+   "The Republican chance of winning the House moved from 39.1% to 37.9% (down 1.2 points).",
+   "Expected Republican House seats moved from 208.0 to 207.2.",
    "The tipping-point state is still PA.",
-   "No state margin moved by 0.05 points or more.",
-   "In the published step-by-step breakdown, model settings moved the Republican House chance by +0.1 points; the national environment did not change the House chance; race-by-race updates did not change the House chance."
+   "The largest published state-margin move is Vermont, from -36.5 to -36.7 (Republican-positive points).",
+   "In the published step-by-step breakdown, model settings moved the Republican House chance by -0.1 points; the national environment moved the Republican House chance by -1.1 points; race-by-race updates did not change the House chance."
   ],
-  "text": "From v0.19.3 to v0.19.4, here is what the published numbers show. The Democratic chance of winning the presidency is unchanged at 65.8%. The Democratic chance of winning the Senate is unchanged at 93.2%. The Republican chance of winning the House moved from 40.5% to 39.1% (down 1.3 points). Expected Republican House seats moved from 208.8 to 208.0. The tipping-point state is still PA. No state margin moved by 0.05 points or more. In the published step-by-step breakdown, model settings moved the Republican House chance by +0.1 points; the national environment did not change the House chance; race-by-race updates did not change the House chance."
+  "text": "From v0.19.4 to v0.20, here is what the published numbers show. The Democratic chance of winning the presidency moved from 65.8% to 66.9% (up 1.1 points). The Democratic chance of winning the Senate moved from 93.2% to 94.2% (up 1.0 points). The Republican chance of winning the House moved from 39.1% to 37.9% (down 1.2 points). Expected Republican House seats moved from 208.0 to 207.2. The tipping-point state is still PA. The largest published state-margin move is Vermont, from -36.5 to -36.7 (Republican-positive points). In the published step-by-step breakdown, model settings moved the Republican House chance by -0.1 points; the national environment moved the Republican House chance by -1.1 points; race-by-race updates did not change the House chance."
  }
 }

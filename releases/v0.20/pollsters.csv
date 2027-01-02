@@ -1,0 +1,283 @@
+name,grade,polls_rated,weight,rank,house_effect,source_id
+The New York Times/Siena College,3.0,120,1.6,0,0.0,fivethirtyeight-ratings
+ABC News/The Washington Post,3.0,97,1.6,0,0.0,fivethirtyeight-ratings
+Marquette University Law School,3.0,21,1.6,0,0.0,fivethirtyeight-ratings
+YouGov,3.0,596,1.6,0,0.0,fivethirtyeight-ratings
+Monmouth University Polling Institute,2.9,146,1.56,0,0.0,fivethirtyeight-ratings
+Marist College,2.9,209,1.56,0,0.0,fivethirtyeight-ratings
+Suffolk University,2.9,122,1.56,0,0.0,fivethirtyeight-ratings
+Data Orbital,2.9,19,1.56,0,0.0,fivethirtyeight-ratings
+University of Massachusetts Lowell Center for Public Opinion,2.9,31,1.56,0,0.0,fivethirtyeight-ratings
+Emerson College,2.9,266,1.56,2,0.58,fivethirtyeight-ratings
+Muhlenberg College Institute of Public Opinion,2.8,39,1.52,0,0.0,fivethirtyeight-ratings
+Selzer & Co.,2.8,62,1.52,0,0.0,fivethirtyeight-ratings
+University of North Florida Public Opinion Research Lab,2.8,15,1.52,0,0.0,fivethirtyeight-ratings
+CNN,2.8,169,1.52,0,0.0,fivethirtyeight-ratings
+SurveyUSA,2.8,1101,1.52,0,0.0,fivethirtyeight-ratings
+Beacon Research/Shaw & Co. Research,2.8,73,1.52,0,0.0,fivethirtyeight-ratings
+Quinnipiac University,2.8,288,1.52,0,0.0,fivethirtyeight-ratings
+MassINC Polling Group,2.8,28,1.52,0,0.0,fivethirtyeight-ratings
+Ipsos,2.8,267,1.52,0,0.0,fivethirtyeight-ratings
+Christopher Newport University Wason Center for Civic Leadership,2.8,19,1.52,0,0.0,fivethirtyeight-ratings
+Siena College,2.7,81,1.48,0,0.0,fivethirtyeight-ratings
+AtlasIntel,2.7,24,1.48,0,0.0,fivethirtyeight-ratings
+Echelon Insights,2.7,10,1.48,0,0.0,fivethirtyeight-ratings
+The Washington Post/George Mason University Schar School of Policy and Government,2.7,8,1.48,0,0.0,fivethirtyeight-ratings
+East Carolina University Center for Survey Research,2.6,19,1.44,0,0.0,fivethirtyeight-ratings
+Data for Progress,2.6,122,1.44,0,0.0,fivethirtyeight-ratings
+Hart Research Associates/Public Opinion Strategies,2.6,53,1.44,0,0.0,fivethirtyeight-ratings
+University of New Hampshire Survey Center,2.6,149,1.44,0,0.0,fivethirtyeight-ratings
+Stockton University William J. Hughes Center for Public Policy,2.6,18,1.44,0,0.0,fivethirtyeight-ratings
+Remington Research Group,2.6,57,1.44,0,0.0,fivethirtyeight-ratings
+Mason-Dixon Polling & Strategy,2.6,498,1.44,0,0.0,fivethirtyeight-ratings
+Roanoke College Institute for Policy and Opinion Research,2.6,21,1.44,0,0.0,fivethirtyeight-ratings
+Fairleigh Dickinson University,2.6,27,1.44,0,0.0,fivethirtyeight-ratings
+University of Arkansas Department of Political Science,2.5,14,1.4,0,0.0,fivethirtyeight-ratings
+Lake Research Partners/The Tarrance Group,2.5,48,1.4,0,0.0,fivethirtyeight-ratings
+Public Policy Institute of California,2.5,19,1.4,0,0.0,fivethirtyeight-ratings
+Michigan State University Institute for Public Policy and Social Research,2.5,2,1.4,0,0.0,fivethirtyeight-ratings
+Elon University,2.5,8,1.4,0,0.0,fivethirtyeight-ratings
+Southern Illinois University Paul Simon Public Policy Institute,2.5,4,1.4,0,0.0,fivethirtyeight-ratings
+Pew Research Center,2.5,29,1.4,0,0.0,fivethirtyeight-ratings
+University of Illinois Springfield Survey Research Office,2.5,2,1.4,0,0.0,fivethirtyeight-ratings
+Western New England University Polling Institute,2.5,11,1.4,0,0.0,fivethirtyeight-ratings
+High Point University Survey Research Center,2.5,6,1.4,0,0.0,fivethirtyeight-ratings
+Gallup,2.5,104,1.4,0,0.0,fivethirtyeight-ratings
+Abt Associates,2.5,15,1.4,0,0.0,fivethirtyeight-ratings
+The Winston Group,2.5,13,1.4,0,0.0,fivethirtyeight-ratings
+KFF,2.5,2,1.4,0,0.0,fivethirtyeight-ratings
+Winthrop University Center for Public Opinion & Policy Research,2.5,6,1.4,0,0.0,fivethirtyeight-ratings
+The Washington Post/University of Maryland Center for Democracy and Civic Engagement,2.5,2,1.4,0,0.0,fivethirtyeight-ratings
+University of California Berkeley Institute of Governmental Studies,2.5,4,1.4,0,0.0,fivethirtyeight-ratings
+SSRS,2.4,10,1.36,0,0.0,fivethirtyeight-ratings
+Research Co.,2.4,56,1.36,0,0.0,fivethirtyeight-ratings
+University of Southern California Dornsife Center for Economic and Social Research,2.4,11,1.36,0,0.0,fivethirtyeight-ratings
+Saint Anselm College Survey Center,2.4,17,1.36,0,0.0,fivethirtyeight-ratings
+Civiqs,2.4,56,1.36,0,0.0,fivethirtyeight-ratings
+Blueprint Polling,2.4,2,1.36,0,0.0,fivethirtyeight-ratings
+St. Pete Polls,2.4,29,1.36,0,0.0,fivethirtyeight-ratings
+University of Massachusetts Department of Political Science/YouGov,2.4,19,1.36,0,0.0,fivethirtyeight-ratings
+Mitchell Research & Communications,2.4,84,1.36,0,0.0,fivethirtyeight-ratings
+Noble Predictive Insights,2.4,14,1.36,0,0.0,fivethirtyeight-ratings
+Franklin & Marshall College Center for Opinion Research,2.4,30,1.36,0,0.0,fivethirtyeight-ratings
+American Research Group,2.3,304,1.32,0,0.0,fivethirtyeight-ratings
+RMG Research,2.3,38,1.32,0,0.0,fivethirtyeight-ratings
+Braun Research,2.3,10,1.32,0,0.0,fivethirtyeight-ratings
+Rutgers University Eagleton Center for Public Interest Polling,2.3,21,1.32,0,0.0,fivethirtyeight-ratings
+Susquehanna Polling & Research Inc.,2.3,59,1.32,0,0.0,fivethirtyeight-ratings
+University of Houston Hobby School of Public Affairs,2.2,6,1.28,0,0.0,fivethirtyeight-ratings
+University of Georgia School of Public and International Affairs,2.2,5,1.28,0,0.0,fivethirtyeight-ratings
+Innovative Research Group,2.1,1,1.24,0,0.0,fivethirtyeight-ratings
+Pan Atlantic Research,2.1,21,1.24,0,0.0,fivethirtyeight-ratings
+Cygnal,2.1,42,1.24,0,0.0,fivethirtyeight-ratings
+Virginia Commonwealth University L. Douglas Wilder School of Government and Public Affairs,2.1,8,1.24,0,0.0,fivethirtyeight-ratings
+DHM Research,2.1,20,1.24,0,0.0,fivethirtyeight-ratings
+Baldwin Wallace University Community Research Institute,2.1,10,1.24,0,0.0,fivethirtyeight-ratings
+Research & Polling Inc.,2.1,56,1.24,0,0.0,fivethirtyeight-ratings
+Landmark Communications,2.1,39,1.24,0,0.0,fivethirtyeight-ratings
+Edgewater Research/My People Vote,2.0,2,1.2,0,0.0,fivethirtyeight-ratings
+TargetSmart,2.0,3,1.2,0,0.0,fivethirtyeight-ratings
+Angus Reid Global,2.0,38,1.2,0,0.0,fivethirtyeight-ratings
+Morningside University Col. Bud Day Center for Civic Engagement,2.0,1,1.2,0,0.0,fivethirtyeight-ratings
+Pioneer Polling/Tarrance Group,2.0,1,1.2,0,0.0,fivethirtyeight-ratings
+BSP Research/Shaw & Company Research,2.0,5,1.2,0,0.0,fivethirtyeight-ratings
+Kaplan Strategies,2.0,172,1.2,0,0.0,fivethirtyeight-ratings
+Leger,2.0,15,1.2,0,0.0,fivethirtyeight-ratings
+Praecones Analytica,2.0,3,1.2,0,0.0,fivethirtyeight-ratings
+Florida Atlantic University Business and Economics Polling Initiative,2.0,12,1.2,0,0.0,fivethirtyeight-ratings
+AP-NORC,2.0,3,1.2,0,0.0,fivethirtyeight-ratings
+Ward Research,2.0,16,1.2,0,0.0,fivethirtyeight-ratings
+GQR,2.0,88,1.2,0,0.0,fivethirtyeight-ratings
+SurveyMonkey,2.0,354,1.2,0,0.0,fivethirtyeight-ratings
+National Research,2.0,25,1.2,0,0.0,fivethirtyeight-ratings
+Riley Research Associates,2.0,11,1.2,0,0.0,fivethirtyeight-ratings
+University of New Orleans Survey Research Center,2.0,10,1.2,0,0.0,fivethirtyeight-ratings
+GreatBlue Research,2.0,3,1.2,0,0.0,fivethirtyeight-ratings
+InsiderAdvantage,2.0,196,1.2,0,0.0,fivethirtyeight-ratings
+Magellan Strategies,1.9,25,1.16,0,0.0,fivethirtyeight-ratings
+Dan Jones & Associates,1.9,47,1.16,0,0.0,fivethirtyeight-ratings
+Mason Strategies,1.9,1,1.16,0,0.0,fivethirtyeight-ratings
+EPIC-MRA,1.9,65,1.16,0,0.0,fivethirtyeight-ratings
+Maine People's Resource Center,1.9,18,1.16,0,0.0,fivethirtyeight-ratings
+Premise,1.9,1,1.16,0,0.0,fivethirtyeight-ratings
+Fleming & Associates,1.9,23,1.16,0,0.0,fivethirtyeight-ratings
+Alaska Survey Research,1.9,16,1.16,0,0.0,fivethirtyeight-ratings
+Elway Research,1.9,24,1.16,0,0.0,fivethirtyeight-ratings
+Pasquines,1.9,1,1.16,0,0.0,fivethirtyeight-ratings
+RRH Elections,1.9,13,1.16,0,0.0,fivethirtyeight-ratings
+Morning Consult,1.9,96,1.16,0,0.0,fivethirtyeight-ratings
+Orion Strategies,1.8,4,1.12,0,0.0,fivethirtyeight-ratings
+CVOTER,1.8,9,1.12,0,0.0,fivethirtyeight-ratings
+Washington College,1.8,1,1.12,0,0.0,fivethirtyeight-ratings
+John Zogby Strategies,1.8,2,1.12,0,0.0,fivethirtyeight-ratings
+Strategic Research Associates,1.8,5,1.12,0,0.0,fivethirtyeight-ratings
+JMC Analytics,1.8,16,1.12,0,0.0,fivethirtyeight-ratings
+OpinionWorks,1.8,7,1.12,0,0.0,fivethirtyeight-ratings
+MSR Group,1.8,6,1.12,0,0.0,fivethirtyeight-ratings
+Targoz Market Research,1.8,25,1.12,0,0.0,fivethirtyeight-ratings
+Tufts University Public Opinion Lab,1.8,2,1.12,0,0.0,fivethirtyeight-ratings
+Redfield & Wilton Strategies,1.8,30,1.12,0,0.0,fivethirtyeight-ratings
+SoonerPoll.com,1.8,33,1.12,0,0.0,fivethirtyeight-ratings
+TIPP Insights,1.8,36,1.12,0,0.0,fivethirtyeight-ratings
+HighGround Inc.,1.8,8,1.12,0,0.0,fivethirtyeight-ratings
+University of Texas at Tyler Center for Opinion Research,1.8,7,1.12,0,0.0,fivethirtyeight-ratings
+Victory Research,1.8,15,1.12,0,0.0,fivethirtyeight-ratings
+Denno Research,1.8,1,1.12,0,0.0,fivethirtyeight-ratings
+Public Religion Research Institute,1.8,4,1.12,0,0.0,fivethirtyeight-ratings
+Global Strategy Group,1.8,53,1.12,0,0.0,fivethirtyeight-ratings
+ROI Rocket,1.8,3,1.12,0,0.0,fivethirtyeight-ratings
+Marketing Resource Group (MRG),1.8,11,1.12,0,0.0,fivethirtyeight-ratings
+Crantford Research,1.8,1,1.12,0,0.0,fivethirtyeight-ratings
+Park Street Strategies,1.8,1,1.12,0,0.0,fivethirtyeight-ratings
+El Nuevo Día/The Research Office,1.7,1,1.08,0,0.0,fivethirtyeight-ratings
+Phillips Academy,1.7,7,1.08,0,0.0,fivethirtyeight-ratings
+Starboard Communications,1.7,4,1.08,0,0.0,fivethirtyeight-ratings
+Dittman Research,1.7,9,1.08,0,0.0,fivethirtyeight-ratings
+SocialSphere,1.7,6,1.08,0,0.0,fivethirtyeight-ratings
+Public First,1.7,1,1.08,0,0.0,fivethirtyeight-ratings
+Global Marketing Research Services,1.7,1,1.08,0,0.0,fivethirtyeight-ratings
+WPA Intelligence,1.7,32,1.08,0,0.0,fivethirtyeight-ratings
+"Fabrizio, Lee & Associates",1.7,13,1.08,0,0.0,fivethirtyeight-ratings
+Fabrizio Lee & Associates/Impact Research,1.7,4,1.08,0,0.0,fivethirtyeight-ratings
+Hoffman Research Group,1.7,3,1.08,0,0.0,fivethirtyeight-ratings
+David Binder Research,1.7,6,1.08,0,0.0,fivethirtyeight-ratings
+Arizona State University Morrison Institute for Public Policy,1.7,8,1.08,0,0.0,fivethirtyeight-ratings
+J.L. Partners,1.6,2,1.04,0,0.0,fivethirtyeight-ratings
+Strategic National,1.6,4,1.04,0,0.0,fivethirtyeight-ratings
+Tarrance Group,1.6,48,1.04,0,0.0,fivethirtyeight-ratings
+"Meredith College Department of History, Political Science, and International Studies",1.6,6,1.04,0,0.0,fivethirtyeight-ratings
+Public Opinion Strategies,1.6,118,1.04,0,0.0,fivethirtyeight-ratings
+SEA Polling & Strategic Design,1.6,15,1.04,0,0.0,fivethirtyeight-ratings
+PSB Research,1.6,33,1.04,0,0.0,fivethirtyeight-ratings
+Whitman Insight Strategies,1.6,2,1.04,0,0.0,fivethirtyeight-ratings
+Ball State University Bowen Center for Public Affairs,1.6,3,1.04,0,0.0,fivethirtyeight-ratings
+Cardinal Point Analytics (CardinalGPS),1.6,3,1.04,0,0.0,fivethirtyeight-ratings
+CWS Research,1.6,1,1.04,0,0.0,fivethirtyeight-ratings
+Ogden & Fry,1.6,3,1.04,0,0.0,fivethirtyeight-ratings
+Victory Enterprises,1.6,1,1.04,0,0.0,fivethirtyeight-ratings
+Seven Letter Insight,1.6,1,1.04,0,0.0,fivethirtyeight-ratings
+Jorge Benítez,1.6,2,1.04,0,0.0,fivethirtyeight-ratings
+Ciruli Associates,1.6,26,1.04,0,0.0,fivethirtyeight-ratings
+Frederick Polls,1.6,9,1.04,0,0.0,fivethirtyeight-ratings
+NewsNation,1.6,1,1.04,0,0.0,fivethirtyeight-ratings
+Clarity Campaign Labs,1.6,25,1.04,1,0.4,fivethirtyeight-ratings
+Uplift Campaigns,1.6,2,1.04,0,0.0,fivethirtyeight-ratings
+Alloy Analytics,1.6,1,1.04,0,0.0,fivethirtyeight-ratings
+Odney,1.5,1,1.0,0,0.0,fivethirtyeight-ratings
+Keating Research,1.5,6,1.0,0,0.0,fivethirtyeight-ratings
+Amber Integrated,1.5,11,1.0,0,0.0,fivethirtyeight-ratings
+Benenson Strategy Group,1.5,21,1.0,0,0.0,fivethirtyeight-ratings
+Ohio Northern University Institute for Civics and Public Policy,1.5,1,1.0,0,0.0,fivethirtyeight-ratings
+Harris Insights & Analytics,1.5,306,1.0,0,0.0,fivethirtyeight-ratings
+KAConsulting,1.5,11,1.0,0,0.0,fivethirtyeight-ratings
+Montana State University Billings,1.5,22,1.0,0,0.0,fivethirtyeight-ratings
+Sachs Media,1.5,1,1.0,0,0.0,fivethirtyeight-ratings
+Auburn University at Montgomery Department of Political Science and Public Administration,1.5,2,1.0,0,0.0,fivethirtyeight-ratings
+Glengariff Group,1.5,17,1.0,0,0.0,fivethirtyeight-ratings
+Stetson University Center for Public Opinion Research,1.5,2,1.0,0,0.0,fivethirtyeight-ratings
+Pacific Market Research,1.5,2,1.0,0,0.0,fivethirtyeight-ratings
+Breakthrough Campaigns,1.5,1,1.0,0,0.0,fivethirtyeight-ratings
+Impact Research,1.5,43,1.0,0,0.0,fivethirtyeight-ratings
+Victoria Research & Consulting,1.5,2,1.0,0,0.0,fivethirtyeight-ratings
+Multi-Quest International,1.5,2,1.0,0,0.0,fivethirtyeight-ratings
+Spry Strategies,1.5,5,1.0,0,0.0,fivethirtyeight-ratings
+University of Southern California Schwarzenegger Institute for State and Global Policy,1.5,3,1.0,0,0.0,fivethirtyeight-ratings
+Cole Hargrave Snodgrass & Associates,1.5,8,1.0,0,0.0,fivethirtyeight-ratings
+Schoen Cooperman Research,1.5,4,1.0,0,0.0,fivethirtyeight-ratings
+Baselice & Associates,1.4,2,0.96,0,0.0,fivethirtyeight-ratings
+Change Research,1.4,123,0.96,0,0.0,fivethirtyeight-ratings
+Point Blank Political,1.4,6,0.96,0,0.0,fivethirtyeight-ratings
+Singularis Group,1.4,1,0.96,0,0.0,fivethirtyeight-ratings
+SmithJohnson Opinion Research,1.4,1,0.96,0,0.0,fivethirtyeight-ratings
+Data Targeting,1.4,4,0.96,0,0.0,fivethirtyeight-ratings
+Kiaer Research,1.4,2,0.96,0,0.0,fivethirtyeight-ratings
+Slingshot Strategies,1.4,2,0.96,0,0.0,fivethirtyeight-ratings
+Public Policy Polling,1.4,537,0.96,0,0.0,fivethirtyeight-ratings
+Nelson Research,1.4,1,0.96,0,0.0,fivethirtyeight-ratings
+Douglas Fulmer & Associates,1.4,2,0.96,0,0.0,fivethirtyeight-ratings
+St. Cloud State University,1.4,17,0.96,0,0.0,fivethirtyeight-ratings
+Meeting Street Insights,1.4,4,0.96,0,0.0,fivethirtyeight-ratings
+Wick,1.4,25,0.96,0,0.0,fivethirtyeight-ratings
+The Kitchens Group,1.4,2,0.96,0,0.0,fivethirtyeight-ratings
+Digital Research,1.4,24,0.96,0,0.0,fivethirtyeight-ratings
+Thirty-Ninth Street Strategies,1.4,1,0.96,0,0.0,fivethirtyeight-ratings
+University of Nevada Department of Political Science,1.4,2,0.96,0,0.0,fivethirtyeight-ratings
+St. Norbert College Strategic Research Institute,1.4,17,0.96,0,0.0,fivethirtyeight-ratings
+Hampton University Center for Public Policy,1.4,4,0.96,0,0.0,fivethirtyeight-ratings
+1892 Polling,1.3,1,0.92,0,0.0,fivethirtyeight-ratings
+Lester & Associates,1.3,2,0.92,0,0.0,fivethirtyeight-ratings
+Probolsky Research,1.3,2,0.92,0,0.0,fivethirtyeight-ratings
+Victory Insights,1.3,2,0.92,0,0.0,fivethirtyeight-ratings
+Neighborhood Research and Media,1.3,4,0.92,0,0.0,fivethirtyeight-ratings
+GS Strategy Group,1.3,2,0.92,0,0.0,fivethirtyeight-ratings
+RBI Strategies & Research,1.3,4,0.92,0,0.0,fivethirtyeight-ratings
+RABA Research,1.3,6,0.92,0,0.0,fivethirtyeight-ratings
+Brigham Young University Center for the Study of Elections and Democracy,1.3,4,0.92,0,0.0,fivethirtyeight-ratings
+Global Strategy Group/GBAO (Navigator Research),1.3,6,0.92,0,0.0,fivethirtyeight-ratings
+BK Strategies,1.3,4,0.92,0,0.0,fivethirtyeight-ratings
+Ragnar Research Partners,1.3,2,0.92,0,0.0,fivethirtyeight-ratings
+Patinkin Research Strategies,1.3,5,0.92,0,0.0,fivethirtyeight-ratings
+Saint Leo University Polling Institute,1.3,6,0.92,0,0.0,fivethirtyeight-ratings
+The Justice Collaborative Institute,1.3,2,0.92,0,0.0,fivethirtyeight-ratings
+Bold Decision,1.3,1,0.92,0,0.0,fivethirtyeight-ratings
+Strategies 360,1.3,9,0.92,0,0.0,fivethirtyeight-ratings
+DFM Research,1.3,10,0.92,0,0.0,fivethirtyeight-ratings
+TargetPoint,1.3,10,0.92,0,0.0,fivethirtyeight-ratings
+Mellman Group,1.2,33,0.88,0,0.0,fivethirtyeight-ratings
+American Viewpoint,1.2,14,0.88,0,0.0,fivethirtyeight-ratings
+Expedition Strategies,1.2,1,0.88,0,0.0,fivethirtyeight-ratings
+NRSC,1.2,1,0.88,0,0.0,fivethirtyeight-ratings
+Zogby Analytics,1.2,596,0.88,1,1.21,fivethirtyeight-ratings
+Gonzales Research & Marketing Strategies Inc.,1.2,12,0.88,0,0.0,fivethirtyeight-ratings
+Opinium,1.2,5,0.88,0,0.0,fivethirtyeight-ratings
+Big Village,1.2,5,0.88,0,0.0,fivethirtyeight-ratings
+Lake Research Partners,1.2,21,0.88,0,0.0,fivethirtyeight-ratings
+GBAO,1.2,20,0.88,0,0.0,fivethirtyeight-ratings
+The Tyson Group,1.1,18,0.84,0,0.0,fivethirtyeight-ratings
+"Long Island University Steven S. Hornstein Center for Policy, Polling, and Analysis",1.1,4,0.84,0,0.0,fivethirtyeight-ratings
+Concord Public Opinion Partners,1.1,1,0.84,0,0.0,fivethirtyeight-ratings
+OnMessage Inc.,1.1,16,0.84,0,0.0,fivethirtyeight-ratings
+North Star Opinion Research,1.1,11,0.84,0,0.0,fivethirtyeight-ratings
+Y2 Analytics,1.1,9,0.84,0,0.0,fivethirtyeight-ratings
+Hays Research Group,1.1,10,0.84,0,0.0,fivethirtyeight-ratings
+MRG Research,1.1,35,0.84,0,0.0,fivethirtyeight-ratings
+DCCC Targeting and Analytics Department,1.1,19,0.84,0,0.0,fivethirtyeight-ratings
+VCreek/AMG,1.1,2,0.84,0,0.0,fivethirtyeight-ratings
+Basswood Research,1.1,6,0.84,0,0.0,fivethirtyeight-ratings
+Big Data Poll,1.1,4,0.84,0,0.0,fivethirtyeight-ratings
+co/efficient,1.1,20,0.84,0,0.0,fivethirtyeight-ratings
+20/20 Insight,1.1,9,0.84,0,0.0,fivethirtyeight-ratings
+Patriot Polling,1.1,10,0.84,0,0.0,fivethirtyeight-ratings
+Garin-Hart-Yang Research Group,1.0,47,0.8,0,0.0,fivethirtyeight-ratings
+Cherry Communications,1.0,6,0.8,0,0.0,fivethirtyeight-ratings
+Thomas Partners Strategies,1.0,2,0.8,0,0.0,fivethirtyeight-ratings
+Bendixen & Amandi International,1.0,4,0.8,0,0.0,fivethirtyeight-ratings
+Harstad Strategic Research,1.0,18,0.8,0,0.0,fivethirtyeight-ratings
+brilliant corners Research & Strategies,1.0,1,0.8,0,0.0,fivethirtyeight-ratings
+Hickman Analytics,1.0,2,0.8,0,0.0,fivethirtyeight-ratings
+Center Street PAC,1.0,4,0.8,0,0.0,fivethirtyeight-ratings
+Target Insyght,1.0,7,0.8,0,0.0,fivethirtyeight-ratings
+Osage Research,1.0,1,0.8,0,0.0,fivethirtyeight-ratings
+"Island Analytics & Marketing, LLC",0.9,1,0.76,0,0.0,fivethirtyeight-ratings
+EMC Research,0.9,17,0.76,0,0.0,fivethirtyeight-ratings
+Tulchin Research,0.9,8,0.76,0,0.0,fivethirtyeight-ratings
+Beacon Research,0.9,4,0.76,0,0.0,fivethirtyeight-ratings
+Tomahawk Strategies,0.9,1,0.76,0,0.0,fivethirtyeight-ratings
+Zia Poll,0.9,8,0.76,0,0.0,fivethirtyeight-ratings
+Fort Hays State University Docking Institute of Public Affairs,0.9,6,0.76,0,0.0,fivethirtyeight-ratings
+Citizen Data,0.9,11,0.76,0,0.0,fivethirtyeight-ratings
+Hendrix College,0.9,21,0.76,0,0.0,fivethirtyeight-ratings
+Jayhawk Consulting Services,0.9,3,0.76,0,0.0,fivethirtyeight-ratings
+African American Research Collaborative,0.8,3,0.72,0,0.0,fivethirtyeight-ratings
+Hill Research Consultants,0.8,8,0.72,0,0.0,fivethirtyeight-ratings
+Clearview Research,0.8,2,0.72,0,0.0,fivethirtyeight-ratings
+Clout Research,0.7,20,0.68,0,0.0,fivethirtyeight-ratings
+FM3 Research,0.7,20,0.68,0,0.0,fivethirtyeight-ratings
+"Normington, Petts & Associates",0.7,28,0.68,0,0.0,fivethirtyeight-ratings
+Ascend Action,0.7,12,0.68,0,0.0,fivethirtyeight-ratings
+Repass,0.7,10,0.68,0,0.0,fivethirtyeight-ratings
+The Political Matrix/The Listener Group,0.7,12,0.68,0,0.0,fivethirtyeight-ratings
+Trafalgar Group,0.7,131,0.68,0,0.0,fivethirtyeight-ratings
+Moore Information Group,0.6,27,0.64,0,0.0,fivethirtyeight-ratings
+University of Wyoming Survey & Analysis Center,0.6,7,0.64,0,0.0,fivethirtyeight-ratings
+McLaughlin & Associates,0.5,47,0.6,1,1.78,fivethirtyeight-ratings

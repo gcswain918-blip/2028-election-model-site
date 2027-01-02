@@ -1,0 +1,225 @@
+{
+ "schema_version": "1.3.0",
+ "model_version": "v0.20",
+ "asof": "2027-01-01",
+ "built_at": "2027-01-01T13:17:10+00:00",
+ "seed": 2028,
+ "n_sims": 40000,
+ "workbook_sha256": "422ae20e8078fdd7e420b13cc10bceeaaca20eed10264519577c556bb867edf8",
+ "engine_sha256": "b44c07a133fccf336096993d17bb0188bb7bf5bbc4c6f34917dcd9cdd69ddb0d",
+ "forecast_fp": "ce93bcb4be01212b5a07c49fd168ecb4de1081d9bad0ead42ada2b12970736de",
+ "git_commit": null,
+ "attribution": [
+  "Map boundaries: U.S. Census Bureau.",
+  "County results: tonmcg/US_County_Level_Election_Results_08-24 (MIT license), compiled from news sites; not official returns.",
+  "Pollster grades: FiveThirtyEight (CC BY 4.0).",
+  "Poll results as published by each pollster.",
+  "Poll results as published by each pollster; link on each row.",
+  "Candidate lists adapted from Wikipedia (CC BY-SA 4.0)."
+ ],
+ "files": [
+  {
+   "path": "attribution.json",
+   "bytes": 499,
+   "sha256": "1ebbc53747f21de013e197edd9001233617e3d5929aa9efdf4b0d1dc606431e2",
+   "rows": 3,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "candidates.json",
+   "bytes": 14118,
+   "sha256": "0384fd8ed01ce9636d3ee73e01401516df2c943efcc7f8209a5d65b277b4ff88",
+   "rows": 128,
+   "source_ids": [
+    "news",
+    "wikipedia"
+   ]
+  },
+  {
+   "path": "changelog.json",
+   "bytes": 51560,
+   "sha256": "068c9775ad25c9a35bfffdd0493a9754a295d399ab2243a71f6363b9c82e6146",
+   "rows": 107,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "distributions.json",
+   "bytes": 7186,
+   "sha256": "d62a7a151a891ea401a1c39e002ccd97c837a24255891432c94a1f70acb3fd31",
+   "rows": 3,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "draws_pres.bin",
+   "bytes": 224000,
+   "sha256": "5b4e4d629a9d0794b1cab7c9cea9ae1b4da7500947208f099926f53cbace746e",
+   "rows": 4000,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "draws_pres.json",
+   "bytes": 576,
+   "sha256": "555be3d9b4c143d721555f13075e02aa3b48d195d1309c78bf38c999f21f0501",
+   "rows": 1,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "geo_counties.json",
+   "bytes": 558151,
+   "sha256": "3a4f20186152cd5fd215443d73cd35391ef50e0f48fb12440d73bba2b15c9d27",
+   "rows": 3,
+   "source_ids": [
+    "census-geo"
+   ]
+  },
+  {
+   "path": "geo_districts.json",
+   "bytes": 339813,
+   "sha256": "8dbbc2cf46f09663144a18f683b4f5910197b7a5d55d492c356d8c60fdf01c55",
+   "rows": 5,
+   "source_ids": [
+    "census-geo"
+   ]
+  },
+  {
+   "path": "geo_states.json",
+   "bytes": 44386,
+   "sha256": "70947b2f4de8286b33890a3a0b28a47d6342b2ab2e012b5e9ea0d402aa7e8b11",
+   "rows": 51,
+   "source_ids": [
+    "census-geo"
+   ]
+  },
+  {
+   "path": "history.json",
+   "bytes": 13915,
+   "sha256": "c788c3e9449580a71b55e4b1c89fd7b763f1617034037eda5542bc5315051631",
+   "rows": 21,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "market_links.json",
+   "bytes": 367,
+   "sha256": "3aa7a2dc58bbaa4bb3002ecd9c0da476fe4ffa938e891df29d0d089e53b2c600",
+   "rows": 3,
+   "source_ids": []
+  },
+  {
+   "path": "market_scorecard.json",
+   "bytes": 1164,
+   "sha256": "4cd32a554a5074a32b5f73804bbde447c713f9e1a5c50923e2a6dd8d133418f3",
+   "rows": 12,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "night.json",
+   "bytes": 899801,
+   "sha256": "ca73546eecd644fff11b34781a31350ba1510d5e72f29eb1b53fab4bc500a0d1",
+   "rows": 9,
+   "source_ids": [
+    "county-results-tonmcg",
+    "model"
+   ]
+  },
+  {
+   "path": "polls.csv",
+   "bytes": 2160,
+   "sha256": "637f72150a655dd61ec071ba374eeba165c4281dcbbc97d345f4804a91134f15",
+   "rows": 13,
+   "source_ids": [
+    "poll-log-unlinked",
+    "poll-release"
+   ]
+  },
+  {
+   "path": "pollsters.csv",
+   "bytes": 19632,
+   "sha256": "f3f31657cbf9cce4f954e0b022e941d0092d10420818b199ce82742b5a5fb32e",
+   "rows": 282,
+   "source_ids": [
+    "fivethirtyeight-ratings"
+   ]
+  },
+  {
+   "path": "races.json",
+   "bytes": 115587,
+   "sha256": "f808bb75c9f532650f3bea259134871c3598fc9d3d149d65b52db49208cb293e",
+   "rows": 485,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "receipts.json",
+   "bytes": 19457,
+   "sha256": "763f9163455efce8509323ece3ff9188ea42812b6e424e80a12b71cd639eb69e",
+   "rows": 17,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "sources.json",
+   "bytes": 5448,
+   "sha256": "9a3f61f0c2b96a872cb6fa35b4bcf23fc908ac86dfedd3bddce08268545a1a6f",
+   "rows": 22,
+   "source_ids": [
+    "aaa",
+    "bea",
+    "bls",
+    "census",
+    "census-geo",
+    "cook",
+    "county-results-tonmcg",
+    "eia",
+    "fivethirtyeight-ratings",
+    "inside-elections",
+    "kalshi",
+    "model",
+    "news",
+    "poll-log-unlinked",
+    "poll-release",
+    "pollcheck",
+    "polymarket",
+    "predictit",
+    "sabato",
+    "umich",
+    "wikipedia",
+    "x-scouting"
+   ]
+  },
+  {
+   "path": "states.json",
+   "bytes": 13844,
+   "sha256": "ac6456e2a89450277c9da5dd8a14ccfbf3122a5e3f9cf412c9d69c37bc14766c",
+   "rows": 56,
+   "source_ids": [
+    "model"
+   ]
+  },
+  {
+   "path": "topline.json",
+   "bytes": 1180,
+   "sha256": "1d1642dab73223300a19e6cd5a95fee3c4032d1d477ae36930df3d9bfcdf34a5",
+   "rows": 14,
+   "source_ids": [
+    "model"
+   ]
+  }
+ ],
+ "gate_report": []
+}

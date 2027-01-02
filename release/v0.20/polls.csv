@@ -1,4 +1,8 @@
 poll_id,race_id,end,pollster,pollster_canon,population,sponsor,n,dem,rep,url,source_id
+5364790d38d3,2028-PRES-US,2026-12-20,On Point Polling,On Point Polling,LV,,1005,49.2,41.8,https://onpointpolitics.substack.com/p/new-poll-trump-underwater-democrats,poll-release
+39dc91643274,2028-HOU-US,2026-12-20,On Point Polling,On Point Polling,LV,,1005,47.8,38.1,https://onpointpolitics.substack.com/p/new-poll-trump-underwater-democrats,poll-release
+9f152925ea94,2028-HOU-US,2026-12-18,High Point University,High Point University,RV,,794,43.0,36.0,https://www.pollcheck.com/generic-ballot-2028/,poll-release
+4c2c25bcb205,2028-HOU-US,2026-12-11,Clarity Campaign Labs,Clarity Campaign Labs,RV,,,49.0,44.0,https://www.pollcheck.com/generic-ballot-2028/,poll-release
 f4475144c37f,2028-PRES-US,2026-12-07,Emerson College,Emerson College,V,,1000,48.7,39.6,https://emersoncollegepolling.com/december-2026-national-poll/,poll-release
 2af97b03ba1c,2028-PRES-US,2026-11-23,Manhattan Institute,Manhattan Institute,RV,,1518,47.3,42.4,https://manhattan.institute/article/the-wide-open-middle-survey-analysis-of-american-voters-following-the-2026-midterms,poll-release
 3016db9fbccb,2028-PRES-US,2026-11-16,On Point Polling,On Point Polling,V,,,48.3,40.4,,poll-log-unlinked
