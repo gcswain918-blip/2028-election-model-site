@@ -8,7 +8,7 @@ Marist College,2.9,209,1.56,0,0.0,fivethirtyeight-ratings
 Suffolk University,2.9,122,1.56,0,0.0,fivethirtyeight-ratings
 Data Orbital,2.9,19,1.56,0,0.0,fivethirtyeight-ratings
 University of Massachusetts Lowell Center for Public Opinion,2.9,31,1.56,0,0.0,fivethirtyeight-ratings
-Emerson College,2.9,266,1.56,2,0.54,fivethirtyeight-ratings
+Emerson College,2.9,266,1.56,2,0.58,fivethirtyeight-ratings
 Muhlenberg College Institute of Public Opinion,2.8,39,1.52,0,0.0,fivethirtyeight-ratings
 Selzer & Co.,2.8,62,1.52,0,0.0,fivethirtyeight-ratings
 University of North Florida Public Opinion Research Lab,2.8,15,1.52,0,0.0,fivethirtyeight-ratings
@@ -160,7 +160,7 @@ Jorge Benítez,1.6,2,1.04,0,0.0,fivethirtyeight-ratings
 Ciruli Associates,1.6,26,1.04,0,0.0,fivethirtyeight-ratings
 Frederick Polls,1.6,9,1.04,0,0.0,fivethirtyeight-ratings
 NewsNation,1.6,1,1.04,0,0.0,fivethirtyeight-ratings
-Clarity Campaign Labs,1.6,25,1.04,0,0.0,fivethirtyeight-ratings
+Clarity Campaign Labs,1.6,25,1.04,1,0.4,fivethirtyeight-ratings
 Uplift Campaigns,1.6,2,1.04,0,0.0,fivethirtyeight-ratings
 Alloy Analytics,1.6,1,1.04,0,0.0,fivethirtyeight-ratings
 Odney,1.5,1,1.0,0,0.0,fivethirtyeight-ratings
@@ -227,7 +227,7 @@ Mellman Group,1.2,33,0.88,0,0.0,fivethirtyeight-ratings
 American Viewpoint,1.2,14,0.88,0,0.0,fivethirtyeight-ratings
 Expedition Strategies,1.2,1,0.88,0,0.0,fivethirtyeight-ratings
 NRSC,1.2,1,0.88,0,0.0,fivethirtyeight-ratings
-Zogby Analytics,1.2,596,0.88,1,1.19,fivethirtyeight-ratings
+Zogby Analytics,1.2,596,0.88,1,1.21,fivethirtyeight-ratings
 Gonzales Research & Marketing Strategies Inc.,1.2,12,0.88,0,0.0,fivethirtyeight-ratings
 Opinium,1.2,5,0.88,0,0.0,fivethirtyeight-ratings
 Big Village,1.2,5,0.88,0,0.0,fivethirtyeight-ratings
@@ -280,4 +280,4 @@ The Political Matrix/The Listener Group,0.7,12,0.68,0,0.0,fivethirtyeight-rating
 Trafalgar Group,0.7,131,0.68,0,0.0,fivethirtyeight-ratings
 Moore Information Group,0.6,27,0.64,0,0.0,fivethirtyeight-ratings
 University of Wyoming Survey & Analysis Center,0.6,7,0.64,0,0.0,fivethirtyeight-ratings
-McLaughlin & Associates,0.5,47,0.6,1,1.75,fivethirtyeight-ratings
+McLaughlin & Associates,0.5,47,0.6,1,1.78,fivethirtyeight-ratings
