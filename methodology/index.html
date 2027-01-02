@@ -27,8 +27,9 @@
 <main id="main" tabindex="-1"><div class="wrap"><h1>How the forecast works</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">A plain-English guide to the model behind every number on this site, and the public track record.</p>
 <div class="grid"><article class="card span-8 prose">
 <h2>Track record</h2>
-<p>The 2026 midterms were a miss for this model: the forecast leaned the wrong way on the size of the Democratic wave. An honest public page has to say that. Receipts for later races start with Kentucky, Mississippi and Minnesota on Nov 2, 2027.</p>
-<p>Like for like on the 2026 Senate races: the model scored a Brier of <b>0.264</b> on 17 Senate races, and Kalshi's closing favourites scored <b>0.1117</b> on 10 Senate races. Lower is better; 0 is perfect and 0.25 is a coin flip.</p><p>The model's overall 2026 Brier is <b>0.295</b> across 79 races. 2026 was a miss: the forecast leaned the wrong way on the size of the Democratic wave.</p>
+<p>2026 was a miss. Brier: <b>0.295</b> across 79 races overall and <b>0.264</b> across 17 Senate races.</p>
+<h3>2026 Senate races (different race sets)</h3><ul><li>Model: Brier of <b>0.264</b> on 17 Senate races</li><li>Kalshi's closing favourites: Brier of <b>0.1117</b> on 10 Senate races</li></ul><p>Lower is better; 0 is perfect and 0.25 is a coin flip.</p>
+<p>Receipts for later races start with Kentucky, Mississippi and Minnesota on Nov 2, 2027.</p>
 <h2>40,000 simulated elections</h2><p>The model starts from each state's lean relative to the country and a national environment built from polls and, this far out, a fundamentals prior (the president's net approval and economic growth). It then simulates the 2028 elections 40,000 times. In each one, the national result can miss, regions can miss together, states that resemble each other (by education, region and the Hispanic vote) miss together, and each state and race has its own surprise. Since December 2026 those state surprises have fatter tails than a bell curve, because real poll misses do: a 2016-style miss in one state is inside the range rather than outside it.</p>
 <h2>One simulated America per draw</h2><p>Each simulation decides the presidency, every Senate seat, every governor race and all 435 House seats together, so the site can show joint outcomes (how often one party wins the White House but loses the House) and Election Night can replay any one of them whole. Minnesota's Senate special (Nov 2, 2027) and the 2027 governor races are drawn with their own, smaller national surprise because they come a year earlier.</p>
 <h2>Polls</h2><p>Every poll lives in a versioned ledger with its source link. The averages weight polls by recency, sample size and the pollster's record, and correct for partisan sponsors. A joint state-and-national poll aggregator runs alongside in test mode; it enters the forecast only if it beats the current method on past elections.</p>
@@ -47,6 +48,6 @@
 Every number on this site comes from the release bundle for v0.20 (<a href="../receipts/">fingerprints and hashes</a>). Margins are Republican minus Democrat.</p>
 <p><b style="color:var(--band-fg)">Privacy.</b> No trackers, no cookies, self-hosted fonts; your light/dark choice stays in your browser. Embedded Substack posts load only when you choose to open one.</p>
 <p><a href="../notes/">Release notes</a> · <a href="../methodology/">Methodology and track record</a> · <a href="../embed/">Embeds</a> · <a href="../feed.xml">RSS</a> · <a href="../calendar.ics">Election calendar</a> · <a href="../single.html">Single-file version</a> · <button class="linkish" id="theme" type="button">Light / dark</button></p>
-<p>Site 47 · built from model v0.20 (fingerprint ce93bcb4be01).</p>
+<p>Site 48 · built from model v0.20 (fingerprint ce93bcb4be01).</p>
 </div></footer><script src="../assets/core.js?v=d8b11f89" defer></script><script src="../assets/site.js?v=ea9dd44a" defer></script>
 </body></html>

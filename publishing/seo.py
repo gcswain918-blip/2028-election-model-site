@@ -86,6 +86,10 @@ def write_favicon(site: Path) -> None:
         font = ImageFont.load_default()
     draw.text((7, 7), "28", fill=(247, 243, 234), font=font)
     img.save(site / "favicon.ico", format="ICO", sizes=[(32, 32)])
+    # Some browsers request favicon.ico relative to the Election Night page.
+    night = site / "night"
+    if (night / "index.html").is_file():
+        (night / "favicon.ico").write_bytes((site / "favicon.ico").read_bytes())
 
 
 def write_404(site: Path, base_path: str, staging: bool = False) -> None:
