@@ -166,18 +166,36 @@ class Bundle:
         data = self.json("attribution.json")
         return data if isinstance(data, dict) else {}
 
-    def published_model_brier_2026(self):
-        """Return a 2026 model Brier only if the bundle itself published one."""
+    def _receipts_summary(self) -> dict:
         rec = self.receipts()
         summary = (rec.get("scorecard") or {}).get("summary") or {}
-        for key in ("brier_2026", "model_brier_2026", "brier_model_2026"):
-            if summary.get(key) is not None:
-                return summary[key]
+        return summary if isinstance(summary, dict) else {}
+
+    def published_model_brier_2026(self):
+        """Overall 2026 model Brier, only if this bundle published it."""
+        summary = self._receipts_summary()
+        if summary.get("brier_2026") is not None:
+            return summary["brier_2026"]
         top = self.topline()
         for key in ("brier_2026", "model_brier_2026"):
             if top.get(key) is not None:
                 return top[key]
         return None
+
+    def published_model_brier_2026_n(self):
+        """Race count published next to the overall 2026 model Brier, if present."""
+        return self._receipts_summary().get("brier_2026_n")
+
+    def published_model_brier_2026_senate(self):
+        """Senate-only 2026 model Brier, the like-for-like figure beside Kalshi."""
+        summary = self._receipts_summary()
+        if summary.get("brier_2026_senate") is not None:
+            return summary["brier_2026_senate"]
+        return None
+
+    def published_model_brier_2026_senate_n(self):
+        """Senate race count published next to the Senate-only 2026 model Brier."""
+        return self._receipts_summary().get("brier_2026_senate_n")
 
     def verify_hashes(self) -> None:
         files = self.manifest.get("files") or []

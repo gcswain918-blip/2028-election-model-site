@@ -278,6 +278,8 @@ class RealNewsiteBuild(unittest.TestCase):
         method = (self.out / "methodology" / "index.html").read_text(encoding="utf-8")
         self.assertIn("0.1117", method)
         self.assertNotIn("0.112", method)
+        self.assertNotIn("0.295", method)
+        self.assertNotIn("0.264", method)
         score = json.loads((self.out / "releases" / "v0.19.4" / "market_scorecard.json").read_text())
         self.assertEqual(score["summary"]["brier"], 0.1117)
 

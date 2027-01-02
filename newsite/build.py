@@ -63,6 +63,19 @@ GEO = J('geo_states.json'); GEOD = J('geo_districts.json')
 PREV = A.previous_release or (str(find_previous(R)) if find_previous(R) else None)
 MOVED = moved_diff(R, PREV) if PREV else moved_diff(R, None)
 MODEL_BRIER_2026 = BUNDLE.published_model_brier_2026()
+MODEL_BRIER_2026_N = BUNDLE.published_model_brier_2026_n()
+MODEL_BRIER_2026_SENATE = BUNDLE.published_model_brier_2026_senate()
+MODEL_BRIER_2026_SENATE_N = BUNDLE.published_model_brier_2026_senate_n()
+
+def published_score(value):
+    """Print a bundle number as published, without adding digits."""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        return json.dumps(value)
+    return str(value)
 NAMES = {s['code']: s['name'] for s in STATES if len(s['code']) == 2}
 ELECTION = dt.date(2028, 11, 7)
 DAYS = (ELECTION - dt.date.fromisoformat(ASOF)).days
@@ -517,18 +530,36 @@ if MSC.get('summary'):
 <p>We graded Kalshi's closing favourites against the 2026 results. On {_ns} Senate races that grade is a Brier of <b>{_brier_txt}</b>
 (0 is perfect, 0.25 is a coin flip), calling {_nc} of {_ns}. This is our grade; the prices themselves are not shown on this site.</p>
 <div class="tbl-wrap"><table><thead><tr><th>Race</th><th>Winner</th><th>Closing favourite</th></tr></thead><tbody>{_rows}</tbody></table></div></section>'''
-if MODEL_BRIER_2026 is not None:
-    track_2026 = f'<p>The published 2026 model Brier is <b>{MODEL_BRIER_2026}</b>.</p>'
-else:
-    track_2026 = ('<p>This release bundle does not publish the model\'s own 2026 Brier score. '
-                  'The methodology page will print that figure only after a release includes it. '
-                  'Until then the 2026 miss is acknowledged here without a typed-in number.</p>')
+kalshi_brier = (MSC.get('summary') or {}).get('brier')
+kalshi_n = sum(1 for r in (MSC.get('rows') or []) if r.get('kind') == 'senate') or None
+senate_txt = published_score(MODEL_BRIER_2026_SENATE)
+overall_txt = published_score(MODEL_BRIER_2026)
+track_bits = []
+if senate_txt is not None and kalshi_brier is not None:
+    model_n = f' on {int(MODEL_BRIER_2026_SENATE_N)} Senate races' if MODEL_BRIER_2026_SENATE_N else ''
+    market_n = f' on {kalshi_n} Senate races' if kalshi_n else ''
+    track_bits.append(
+        f'<p>Like for like on the 2026 Senate races: the model scored a Brier of <b>{senate_txt}</b>{model_n}, '
+        f'and Kalshi\'s closing favourites scored <b>{kalshi_brier:.4f}</b>{market_n}. '
+        f'Lower is better; 0 is perfect and 0.25 is a coin flip.</p>'
+    )
+elif kalshi_brier is not None:
+    track_bits.append(
+        f'<p>Our published grade of Kalshi\'s 2026 Senate closing favourites is a Brier of <b>{kalshi_brier:.4f}</b>. '
+        f'That is the market\'s score, not the model\'s.</p>'
+    )
+if overall_txt is not None:
+    overall_n = f' across {int(MODEL_BRIER_2026_N)} races' if MODEL_BRIER_2026_N else ''
+    track_bits.append(
+        f'<p>The model\'s overall 2026 Brier is <b>{overall_txt}</b>{overall_n}. '
+        f'2026 was a miss: the forecast leaned the wrong way on the size of the Democratic wave.</p>'
+    )
+track_2026 = ''.join(track_bits)
 method = f'''<h1>How the forecast works</h1><p class="lede" style="margin-block:var(--s3) var(--s5)">A plain-English guide to the model behind every number on this site, and the public track record.</p>
 <div class="grid"><article class="card span-8 prose">
 <h2>Track record</h2>
 <p>The 2026 midterms were a miss for this model: the forecast leaned the wrong way on the size of the Democratic wave. An honest public page has to say that. Receipts for later races start with Kentucky, Mississippi and Minnesota on Nov 2, 2027.</p>
 {track_2026}
-{f"<p>Our published grade of Kalshi's 2026 Senate closing favourites is a Brier of <b>{MSC['summary']['brier']:.4f}</b>. That is the market's score, not the model's.</p>" if MSC.get('summary') else ''}
 <h2>40,000 simulated elections</h2><p>The model starts from each state's lean relative to the country and a national environment built from polls and, this far out, a fundamentals prior (the president's net approval and economic growth). It then simulates the 2028 elections 40,000 times. In each one, the national result can miss, regions can miss together, states that resemble each other (by education, region and the Hispanic vote) miss together, and each state and race has its own surprise. Since December 2026 those state surprises have fatter tails than a bell curve, because real poll misses do: a 2016-style miss in one state is inside the range rather than outside it.</p>
 <h2>One simulated America per draw</h2><p>Each simulation decides the presidency, every Senate seat, every governor race and all 435 House seats together, so the site can show joint outcomes (how often one party wins the White House but loses the House) and Election Night can replay any one of them whole. Minnesota's Senate special (Nov 2, 2027) and the 2027 governor races are drawn with their own, smaller national surprise because they come a year earlier.</p>
 <h2>Polls</h2><p>Every poll lives in a versioned ledger with its source link. The averages weight polls by recency, sample size and the pollster's record, and correct for partisan sponsors. A joint state-and-national poll aggregator runs alongside in test mode; it enters the forecast only if it beats the current method on past elections.</p>

@@ -26,7 +26,7 @@ JSON files use `{ "rows": [ ... ] }` unless noted.
 | `polls.csv` | Poll tables |
 | `market_links.json` | **URLs only** (`race_id`, `venue`, `url`) |
 | `market_scorecard.json` | Our 2026 grade of Kalshi: called/missed and overall Brier `0.1117` |
-| `receipts.json` | Fingerprints, hashes, 2027 scorecard |
+| `receipts.json` | Fingerprints, hashes, 2027 scorecard. When a release publishes them, `scorecard.summary` also carries the model's 2026 Brier scores: `brier_2026` (overall), `brier_2026_n`, `brier_2026_right`, `brier_2026_senate` (Senate-only, like-for-like with Kalshi), `brier_2026_senate_n`, and `brier_2026_senate_right`. |
 | `sources.json` | Licence table |
 | `draws_pres.bin` + `draws_pres.json` | 4,000 Novembers |
 | `night.json`, `geo_*.json` | Election Night and maps |
@@ -48,12 +48,20 @@ Margins are Republican-positive. Chances are 0–1.
 
 The public pages print a figure only when this bundle publishes it.
 
-- 2026 Kalshi Senate Brier `0.1117` is in `market_scorecard.json` `summary.brier`.
-- The model's own 2026 Brier (`0.295` in the private workbook) is **not** in
-  the v0.19.4 bundle. The methodology page says so and does not print `0.295`
-  until a release publishes it. `Bundle.published_model_brier_2026()` looks
-  for `receipts.scorecard.summary.brier_2026` (or `model_brier_2026`) and
-  topline metrics of the same names.
+- 2026 Kalshi Senate Brier is `market_scorecard.json` `summary.brier`. The
+  build fails if that score is missing. The committed v0.19.4 bundle publishes
+  `0.1117`.
+- The model's 2026 scores are read only from `receipts.json`
+  `scorecard.summary`:
+  - `brier_2026` — overall 2026 Brier
+  - `brier_2026_n` — races in that overall grade
+  - `brier_2026_senate` — Senate-only 2026 Brier, shown beside Kalshi
+  - `brier_2026_senate_n` — Senate races in that grade
+  The committed v0.19.4 folder on this branch does not include those fields.
+  PR #6's rebuilt `release/v0.19.4/` does. If a field is missing, the
+  methodology page omits that line. `Bundle.published_model_brier_2026()` and
+  `Bundle.published_model_brier_2026_senate()` return `None` rather than
+  inventing a score.
 
 ## Previous release
 
