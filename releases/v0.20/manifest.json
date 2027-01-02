@@ -2,13 +2,13 @@
  "schema_version": "1.3.0",
  "model_version": "v0.20",
  "asof": "2027-01-01",
- "built_at": "2027-01-01T13:17:10+00:00",
+ "built_at": "2027-01-02T01:19:15+00:00",
  "seed": 2028,
  "n_sims": 40000,
  "workbook_sha256": "422ae20e8078fdd7e420b13cc10bceeaaca20eed10264519577c556bb867edf8",
  "engine_sha256": "b44c07a133fccf336096993d17bb0188bb7bf5bbc4c6f34917dcd9cdd69ddb0d",
  "forecast_fp": "ce93bcb4be01212b5a07c49fd168ecb4de1081d9bad0ead42ada2b12970736de",
- "git_commit": null,
+ "git_commit": "a7f78d5f657d0449b036179776d02596861a338e",
  "attribution": [
   "Map boundaries: U.S. Census Bureau.",
   "County results: tonmcg/US_County_Level_Election_Results_08-24 (MIT license), compiled from news sites; not official returns.",
@@ -165,8 +165,8 @@
   },
   {
    "path": "receipts.json",
-   "bytes": 19457,
-   "sha256": "763f9163455efce8509323ece3ff9188ea42812b6e424e80a12b71cd639eb69e",
+   "bytes": 19644,
+   "sha256": "82200dd5964bbc85af79d0b14ab5115964701c2e50ca3b8f94ebed2300c7df85",
    "rows": 17,
    "source_ids": [
     "model"

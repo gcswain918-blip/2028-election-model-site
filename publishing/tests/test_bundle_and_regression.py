@@ -2,6 +2,7 @@
 """Adapter, changelog, and regression tests for banned public data."""
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -37,7 +38,33 @@ class BundleAdapter(unittest.TestCase):
             self.assertNotIn("price", row)
 
     def test_model_brier_2026_not_invented(self):
-        self.assertIsNone(load(RELEASE).published_model_brier_2026())
+        bundle = load(RELEASE)
+        self.assertIsNone(bundle.published_model_brier_2026())
+        self.assertIsNone(bundle.published_model_brier_2026_senate())
+
+    def test_model_brier_fields_read_from_receipts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rel = Path(tmp) / "rel"
+            shutil.copytree(RELEASE, rel)
+            receipts = json.loads((rel / "receipts.json").read_text(encoding="utf-8"))
+            summary = receipts["scorecard"]["summary"]
+            summary["brier_2026"] = 0.295
+            summary["brier_2026_n"] = 79
+            summary["brier_2026_senate"] = 0.264
+            summary["brier_2026_senate_n"] = 17
+            (rel / "receipts.json").write_text(json.dumps(receipts), encoding="utf-8")
+            manifest = json.loads((rel / "manifest.json").read_text(encoding="utf-8"))
+            raw = (rel / "receipts.json").read_bytes()
+            for entry in manifest["files"]:
+                if entry.get("path") == "receipts.json":
+                    entry["sha256"] = hashlib.sha256(raw).hexdigest()
+                    entry["bytes"] = len(raw)
+            (rel / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            bundle = load(rel)
+            self.assertEqual(bundle.published_model_brier_2026(), 0.295)
+            self.assertEqual(bundle.published_model_brier_2026_n(), 79)
+            self.assertEqual(bundle.published_model_brier_2026_senate(), 0.264)
+            self.assertEqual(bundle.published_model_brier_2026_senate_n(), 17)
 
     def test_kalshi_brier_is_published_exact(self):
         summary = load(RELEASE).market_scorecard()["summary"]
@@ -170,3 +197,82 @@ class StagingNoindex(unittest.TestCase):
             home = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="./favicon.svg"', home)
             self.assertNotIn("engine/settings.py", home)
+
+
+def _rehash_receipts(rel: Path) -> None:
+    manifest = json.loads((rel / "manifest.json").read_text(encoding="utf-8"))
+    raw = (rel / "receipts.json").read_bytes()
+    for entry in manifest["files"]:
+        if entry.get("path") == "receipts.json":
+            entry["sha256"] = hashlib.sha256(raw).hexdigest()
+            entry["bytes"] = len(raw)
+    (rel / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+
+class TrackRecordScores(unittest.TestCase):
+    def test_methodology_shows_published_model_scores_beside_kalshi(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rel = Path(tmp) / "rel"
+            out = Path(tmp) / "site"
+            shutil.copytree(RELEASE, rel)
+            receipts = json.loads((rel / "receipts.json").read_text(encoding="utf-8"))
+            summary = receipts["scorecard"]["summary"]
+            summary["brier_2026"] = 0.295
+            summary["brier_2026_n"] = 79
+            summary["brier_2026_senate"] = 0.264
+            summary["brier_2026_senate_n"] = 17
+            (rel / "receipts.json").write_text(json.dumps(receipts), encoding="utf-8")
+            _rehash_receipts(rel)
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "newsite" / "build.py"), str(rel), str(out)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            method = (out / "methodology" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("0.264", method)
+            self.assertIn("0.1117", method)
+            self.assertIn("0.295", method)
+            self.assertIn("17 Senate races", method)
+            self.assertIn("2026 was a miss", method)
+            like = method.find("Like for like")
+            overall = method.find("overall 2026 Brier")
+            self.assertGreater(like, 0)
+            self.assertGreater(overall, like)
+            self.assertIn("0.264", method[like:overall])
+            self.assertIn("0.1117", method[like:overall])
+
+    def test_missing_model_scores_are_omitted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rel = Path(tmp) / "rel"
+            out = Path(tmp) / "site"
+            shutil.copytree(RELEASE, rel)
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "newsite" / "build.py"), str(rel), str(out)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            method = (out / "methodology" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("0.1117", method)
+            self.assertNotIn("0.295", method)
+            self.assertNotIn("0.264", method)
+            self.assertNotIn("Like for like", method)
+
+    def test_missing_kalshi_score_fails_the_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rel = Path(tmp) / "rel"
+            shutil.copytree(RELEASE, rel)
+            score = json.loads((rel / "market_scorecard.json").read_text(encoding="utf-8"))
+            score["summary"].pop("brier", None)
+            (rel / "market_scorecard.json").write_text(json.dumps(score), encoding="utf-8")
+            manifest = json.loads((rel / "manifest.json").read_text(encoding="utf-8"))
+            raw = (rel / "market_scorecard.json").read_bytes()
+            for entry in manifest["files"]:
+                if entry.get("path") == "market_scorecard.json":
+                    entry["sha256"] = hashlib.sha256(raw).hexdigest()
+                    entry["bytes"] = len(raw)
+            (rel / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(SystemExit) as caught:
+                compile_desk.verify_bundle(rel)
+            self.assertIn("summary.brier is required", str(caught.exception))
