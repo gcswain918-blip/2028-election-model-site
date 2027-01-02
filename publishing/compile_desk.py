@@ -25,11 +25,12 @@ KNOWN_MAJOR = 1
 
 # Garrett, Dec 27, 2026: keep the historical 2026 Kalshi Senate Brier from the
 # published market_scorecard.json. Do not invent a model Brier here.
+# brier_market and n stay empty until verify_bundle reads the release.
 HISTORICAL_BRIER = {
     "scorecard_id": "kalshi_2026_senate",
-    "brier_market": 0.1117,
+    "brier_market": None,
     "brier_model": None,
-    "n": 10,
+    "n": None,
     "scope": "2026 Senate graded races (historical scorecard only)",
     "note": (
         "Historical 2026 Kalshi Senate Brier score retained per Garrett's "
@@ -106,12 +107,15 @@ def verify_bundle(release: Path) -> dict:
                 "root single.html as a runner-only fallback."
             )
         raise SystemExit(f"release folder has files not in manifest: {extra}")
-    score = bundle.market_scorecard().get("summary") or {}
-    if score.get("brier") is not None:
-        HISTORICAL_BRIER["brier_market"] = score["brier"]
-        HISTORICAL_BRIER["n"] = sum(
-            1 for row in bundle.market_scorecard().get("rows") or [] if row.get("kind") == "senate"
-        ) or HISTORICAL_BRIER["n"]
+    scorecard = bundle.market_scorecard()
+    score = scorecard.get("summary") or {}
+    if score.get("brier") is None:
+        raise SystemExit("market_scorecard.json summary.brier is required")
+    HISTORICAL_BRIER["brier_market"] = score["brier"]
+    n = sum(1 for row in scorecard.get("rows") or [] if row.get("kind") == "senate")
+    if n < 1:
+        raise SystemExit("market_scorecard.json has no Senate rows to grade")
+    HISTORICAL_BRIER["n"] = n
     return manifest
 
 

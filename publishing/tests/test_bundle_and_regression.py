@@ -62,6 +62,14 @@ class BundleAdapter(unittest.TestCase):
         self.assertNotIn("…", reader)
         self.assertNotIn("...", reader)
 
+    def test_compile_desk_reads_brier_from_bundle(self):
+        src = Path(compile_desk.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("0.1117", src)
+        compile_desk.verify_bundle(RELEASE)
+        published = load(RELEASE).market_scorecard()["summary"]["brier"]
+        self.assertEqual(compile_desk.HISTORICAL_BRIER["brier_market"], published)
+        self.assertEqual(compile_desk.HISTORICAL_BRIER["n"], 10)
+
     def test_unlisted_single_html_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             rel = Path(tmp) / "rel"

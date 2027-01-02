@@ -1,0 +1,97 @@
+{
+ "version": "v0.19.4",
+ "asof": "2026-12-23",
+ "prev_version": "v0.19.3",
+ "headlines": [
+  {
+   "metric": "p_dem_pres",
+   "label": "Democratic chance of the presidency",
+   "now": 0.6583,
+   "was": 0.6583,
+   "delta": 0.0
+  },
+  {
+   "metric": "p_rep_pres",
+   "label": "Republican chance of the presidency",
+   "now": 0.3391,
+   "was": 0.3391,
+   "delta": 0.0
+  },
+  {
+   "metric": "p_dem_senate",
+   "label": "Democratic chance of the Senate",
+   "now": 0.9323,
+   "was": 0.9323,
+   "delta": 0.0
+  },
+  {
+   "metric": "p_rep_house",
+   "label": "Republican chance of the House",
+   "now": 0.3913,
+   "was": 0.4046,
+   "delta": -0.013300000000000034
+  },
+  {
+   "metric": "exp_dem_senate",
+   "label": "Expected Democratic Senate seats",
+   "now": 55.5336,
+   "was": 55.5336,
+   "delta": 0.0
+  },
+  {
+   "metric": "exp_rep_house",
+   "label": "Expected Republican House seats",
+   "now": 207.9636,
+   "was": 208.818,
+   "delta": -0.8543999999999983
+  },
+  {
+   "metric": "med_ev_rep",
+   "label": "Median Republican electoral votes",
+   "now": 236.0,
+   "was": 236.0,
+   "delta": 0.0
+  },
+  {
+   "metric": "tipping_state",
+   "label": "Tipping-point state",
+   "now": "PA",
+   "was": "PA"
+  }
+ ],
+ "movers": [],
+ "steps": [
+  {
+   "step": "Settings and model changes",
+   "p_dem_pres": 0.0,
+   "p_dem_senate": 0.0,
+   "p_rep_house": 0.0005
+  },
+  {
+   "step": "National environment",
+   "p_dem_pres": 0.0,
+   "p_dem_senate": 0.0,
+   "p_rep_house": 0.0
+  },
+  {
+   "step": "Race-by-race changes",
+   "p_dem_pres": 0.0,
+   "p_dem_senate": 0.0,
+   "p_rep_house": 0.0
+  }
+ ],
+ "source": "Computed from the published release bundles only.",
+ "reader": {
+  "lead": "From v0.19.3 to v0.19.4, here is what the published numbers show.",
+  "sentences": [
+   "The Democratic chance of winning the presidency is unchanged at 65.8%.",
+   "The Democratic chance of winning the Senate is unchanged at 93.2%.",
+   "The Republican chance of winning the House moved from 40.5% to 39.1% (down 1.3 points).",
+   "Expected Republican House seats moved from 208.8 to 208.0.",
+   "The tipping-point state is still PA.",
+   "No state margin moved by 0.05 points or more.",
+   "In the published step-by-step breakdown, model settings moved the Republican House chance by +0.1 points; the national environment did not change the House chance; race-by-race updates did not change the House chance."
+  ],
+  "text": "From v0.19.3 to v0.19.4, here is what the published numbers show. The Democratic chance of winning the presidency is unchanged at 65.8%. The Democratic chance of winning the Senate is unchanged at 93.2%. The Republican chance of winning the House moved from 40.5% to 39.1% (down 1.3 points). Expected Republican House seats moved from 208.8 to 208.0. The tipping-point state is still PA. No state margin moved by 0.05 points or more. In the published step-by-step breakdown, model settings moved the Republican House chance by +0.1 points; the national environment did not change the House chance; race-by-race updates did not change the House chance."
+ }
+}
