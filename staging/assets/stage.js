@@ -66,7 +66,7 @@ const pctile = (values, counts, q) => { const n = counts.reduce((a, b) => a + b,
 
 function mkt(id) {   // outbound link only: this site never shows market prices
   const m = (S.markets || []).find(x => x.race_id === id); if (!m) return '';
-  const g = S.market_grade, grade = g ? ` In 2026 its closing favourites scored a Brier of ${g.brier === 0.1117 ? '0.1117' : g.brier} on ten Senate races, by <a href="${M.link('methodology/')}">our grading</a>.` : '';
+  const g = S.market_grade, grade = g ? ` In 2026 its closing favourites scored a Brier of ${Number(g.brier).toFixed(4)} on ten Senate races, by <a href="${M.link('methodology/')}">our grading</a>.` : '';
   return `<p class="small" style="margin-top:var(--s3)">Prediction market: <a href="${M.esc(m.url)}" target="_blank" rel="noopener">${m.venue === 'kalshi' ? 'Kalshi' : M.esc(m.venue)}</a> (link only; prices are not shown here).${grade}</p>`;
 }
 function hero() {

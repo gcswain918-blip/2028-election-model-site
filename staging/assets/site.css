@@ -74,7 +74,7 @@ main{padding-block:var(--s5) var(--s9)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--shadow);min-width:0}
 .card.tight{padding:var(--s4)}
 .card h2{font-size:var(--t-2xl);margin-bottom:var(--s3)}
-.lede{font-size:var(--t-lg);color:var(--muted);max-width:60ch;font-family:var(--serif)}
+.lede{font-size:var(--t-lg);color:var(--muted);max-width:60ch}
 .small{font-size:var(--t-sm);color:var(--muted)}
 .crumbs{font-size:var(--t-sm);color:var(--muted);margin-bottom:var(--s3)}
 .crumbs a{color:var(--muted)}
@@ -208,4 +208,29 @@ td.nw{white-space:nowrap}
   .dial{padding:var(--s3)}
   .dial svg{width:96px;height:96px}
   .wrap{overflow-x:hidden}
+}
+
+/* Jan 1, 2027 (Claude, on top of the Site 45 redesign): the dials are a compact strip so the map stays on the first
+   screen; the governors tile is a count, not a ring. */
+.dials{margin-bottom:var(--s4)}
+.dial{padding:var(--s3)}
+.dial svg{width:84px;height:84px;margin-bottom:var(--s1)}
+.dial .who{font-size:var(--t-xl)}
+.dial-count .count{height:84px;display:flex;align-items:baseline;justify-content:center;gap:4px;padding-top:18px;margin-bottom:var(--s1);box-sizing:border-box}
+.dial-count .count b{font:800 40px/1 var(--display);color:var(--ink)}
+.dial-count .count span{font-size:var(--t-sm);color:var(--muted)}
+.mast{padding-bottom:var(--s3);margin-bottom:var(--s4)}
+@media (max-width:599px){
+  .mast .lede{display:none}
+  .mast h1{font-size:var(--t-3xl)}
+  .dials{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .dial{padding:var(--s2) 2px;border-radius:var(--r-md)}
+  .dial svg{width:56px;height:56px}
+  .dial svg text{font-size:22px}
+  .dial .who{font-size:var(--t-sm)}
+  .dial .sub{display:none}
+  .dial .lab{font-size:10px;margin-top:0}
+  .dial-count .count{height:56px;padding-top:10px}
+  .dial-count .count b{font-size:26px}
+  .dial-count .count span{font-size:11px}
 }
