@@ -493,8 +493,9 @@
   "house/WV-2/index.html": "a0b2f78416cd8bb0be58537565b616ff6dc441aaf8b601bb504ae7388517406e",
   "house/WY-AL/index.html": "f459eebfc0e482c77e2b194e5e3775d3ebce27fa01a409483425b90ef2d257aa",
   "index.html": "965399f853025cd64b229fc77e7b033e8ed9093c69b8a58681f0cf219733e0a7",
-  "methodology/index.html": "3f78148d4f2a194b1287c67a60408b979a109435954a8a52215a2e48790b28ac",
+  "methodology/index.html": "a5a33a710a48e232b315bdb1d576e4e09ed9e96d2d7b3cb4f58f30eb43d80ac0",
   "moved/index.html": "2f560fd2f042de753a386c74e8ebd7678d1dadc96319e791c11c700c1d689121",
+  "night/favicon.ico": "b70e67d3e34cbcc0027aad2a2efde106d0c434e5226cbd1dc0e0bda4d591ac86",
   "night/index.html": "d86ee6ae31137322ab055564f04110479a04f9f8d280cf0293d19ddd09133b02",
   "notes/index.html": "9022ea544bf0d553cac58f10177d76e4c766fd8b642ac36a8a680cff664af912",
   "og/embed-house.png": "c5f8a408c18f4ca9bdaf126a49015cbc594bad97d89db81738d37d7090b02e98",
@@ -1189,7 +1190,7 @@
   "state/WI/index.html": "4e5ef32d35a64cd90f79b04e935f362b3e2f703aed831346987fe72e4484b08f",
   "state/WV/index.html": "65585d7871ecfdb62df22131ea9fc92b8e75aef2bba79424c9cb4463c04b120e",
   "state/WY/index.html": "44052aa52d0b8b033323d64f5d89e1ecccf295b4bc93914993ca3983918917be",
-  "version.json": "4a9bc8c643f0f02e5b02d3475472a5d03d8b95ce575a61e4493b8ac7a0c1cb11"
+  "version.json": "bb3beb4746f1f8cc32526bcb37314d85cc1bc79210e5bb719704014673851340"
  },
  "model_version": "v0.20",
  "site": "43"
