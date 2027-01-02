@@ -194,6 +194,11 @@ class StagingNoindex(unittest.TestCase):
                 self.assertIn("noindex", (out / rel).read_text(encoding="utf-8"), rel)
             self.assertTrue((out / "favicon.svg").is_file())
             self.assertTrue((out / "favicon.ico").is_file())
+            self.assertTrue((out / "night" / "index.html").is_file())
+            self.assertEqual(
+                (out / "night" / "favicon.ico").read_bytes(),
+                (out / "favicon.ico").read_bytes(),
+            )
             home = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="./favicon.svg"', home)
             self.assertNotIn("engine/settings.py", home)
@@ -235,12 +240,19 @@ class TrackRecordScores(unittest.TestCase):
             self.assertIn("0.295", method)
             self.assertIn("17 Senate races", method)
             self.assertIn("2026 was a miss", method)
-            like = method.find("Like for like")
-            overall = method.find("overall 2026 Brier")
-            self.assertGreater(like, 0)
-            self.assertGreater(overall, like)
-            self.assertIn("0.264", method[like:overall])
-            self.assertIn("0.1117", method[like:overall])
+            self.assertIn(
+                "2026 was a miss. Brier: <b>0.295</b> across 79 races overall and "
+                "<b>0.264</b> across 17 Senate races.",
+                method,
+            )
+            self.assertNotIn("Like for like", method)
+            self.assertNotIn("size of the Democratic wave", method)
+            label = method.find("2026 Senate races (different race sets)")
+            self.assertGreater(label, 0)
+            end = method.find("</ul>", label)
+            comparison = method[label:end]
+            self.assertIn("<b>0.264</b> on 17 Senate races", comparison)
+            self.assertIn("<b>0.1117</b> on 10 Senate races", comparison)
 
     def test_missing_model_scores_are_omitted(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -258,6 +270,8 @@ class TrackRecordScores(unittest.TestCase):
             self.assertNotIn("0.295", method)
             self.assertNotIn("0.264", method)
             self.assertNotIn("Like for like", method)
+            self.assertNotIn("2026 Senate races (different race sets)", method)
+            self.assertNotIn("size of the Democratic wave", method)
 
     def test_missing_kalshi_score_fails_the_build(self):
         with tempfile.TemporaryDirectory() as tmp:
